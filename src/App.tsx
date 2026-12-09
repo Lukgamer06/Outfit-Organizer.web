@@ -5,6 +5,7 @@ import {
   Outlet,
   Route,
   Routes,
+  NavLink,
 } from 'react-router-dom'
 import { Spinner } from '@/components/common'
 import { AuthPage } from '@/pages/AuthPage'
@@ -20,10 +21,67 @@ import { useAuthStore } from '@/stores/authStore'
 export const ProtectedLayout = () => {
   const session = useAuthStore((state) => state.session)
 
-  return session ? (
-    <Outlet key={session.user.id} />
-  ) : (
-    <Navigate replace to="/auth" />
+  if (!session) return <Navigate replace to="/auth" />
+
+  const destinations = [
+    { label: 'Wardrobe', shortLabel: 'Wardrobe', to: '/wardrobe', icon: 'W' },
+    { label: 'Outfits', shortLabel: 'Outfits', to: '/outfits', icon: 'O' },
+    { label: 'Generator', shortLabel: 'Generate', to: '/generator', icon: 'G' },
+    { label: 'Calendar', shortLabel: 'Calendar', to: '/calendar', icon: 'C' },
+    { label: 'Settings', shortLabel: 'Settings', to: '/settings', icon: 'S' },
+  ]
+
+  return (
+    <div className="app-shell">
+      <aside className="app-sidebar" aria-label="Main navigation">
+        <NavLink className="app-brand" to="/wardrobe">
+          <span className="app-brand__mark" aria-hidden="true">
+            W
+          </span>
+          <span>
+            <strong>Digital</strong>
+            <small>Wardrobe</small>
+          </span>
+        </NavLink>
+        <nav className="app-sidebar__nav">
+          {destinations.map((destination) => (
+            <NavLink
+              className={({ isActive }) =>
+                `app-nav-link${isActive ? ' app-nav-link--active' : ''}`
+              }
+              key={destination.to}
+              to={destination.to}
+            >
+              <span className="app-nav-link__icon" aria-hidden="true">
+                {destination.icon}
+              </span>
+              <span>{destination.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+
+      <div className="app-content">
+        <Outlet key={session.user.id} />
+      </div>
+
+      <nav className="app-bottom-nav" aria-label="Main navigation">
+        {destinations.map((destination) => (
+          <NavLink
+            className={({ isActive }) =>
+              `app-bottom-link${isActive ? ' app-bottom-link--active' : ''}`
+            }
+            key={destination.to}
+            to={destination.to}
+          >
+            <span className="app-bottom-link__icon" aria-hidden="true">
+              {destination.icon}
+            </span>
+            <span>{destination.shortLabel}</span>
+          </NavLink>
+        ))}
+      </nav>
+    </div>
   )
 }
 

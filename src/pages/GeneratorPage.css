@@ -1,7 +1,7 @@
 .generator-page {
   margin: 0 auto;
   max-width: 48rem;
-  padding: 1.5rem;
+  padding: 2rem 1.5rem;
   text-align: left;
 }
 
@@ -21,9 +21,9 @@
 }
 
 .generator-page__preferences {
-  background: var(--code-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 1rem;
   margin-bottom: 1.25rem;
   padding: 1rem;
 }
@@ -45,7 +45,7 @@
 }
 
 .generator-page__empty {
-  background: var(--code-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
   margin: 0 0 1rem;

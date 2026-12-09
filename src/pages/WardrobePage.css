@@ -1,7 +1,7 @@
 .wardrobe-page {
   margin: 0 auto;
   max-width: 72rem;
-  padding: 1.5rem;
+  padding: 2rem 1.5rem;
   text-align: left;
 }
 
@@ -10,7 +10,7 @@
 }
 
 .wardrobe-page__header h1 {
-  color: var(--text-h);
+  color: var(--text-heading);
   margin: 0;
 }
 
@@ -24,9 +24,9 @@
 
 .wardrobe-page__offline,
 .wardrobe-page__empty {
-  background: var(--code-bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0.85rem;
   margin: 0 0 1rem;
   padding: 0.75rem 1rem;
 }
@@ -41,13 +41,19 @@
 
 .wardrobe-page__add-button {
   border-radius: 999px;
-  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
   box-shadow: var(--shadow);
   min-height: 3.5rem;
   padding-inline: 1.25rem;
   position: fixed;
   right: calc(1.25rem + env(safe-area-inset-right, 0px));
   z-index: 1;
+}
+
+@media (min-width: 48rem) {
+  .wardrobe-page__add-button {
+    bottom: 1.25rem;
+  }
 }
 
 @media (max-width: 36rem) {

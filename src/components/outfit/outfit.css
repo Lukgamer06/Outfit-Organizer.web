@@ -1,13 +1,14 @@
 /* OutfitCard */
 .outfit-card {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 0.9rem;
   display: grid;
   gap: 0.65rem;
   overflow: hidden;
   padding: 0.5rem;
   text-align: left;
+  box-shadow: 0 8px 24px rgba(78, 67, 54, 0.06);
 }
 
 .outfit-card__thumbnail {
