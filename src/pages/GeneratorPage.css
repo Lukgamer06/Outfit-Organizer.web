@@ -1,0 +1,81 @@
+.generator-page {
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.generator-page__header {
+  margin-bottom: 1.25rem;
+}
+
+.generator-page__header h1 {
+  color: var(--text-h);
+  margin: 0;
+}
+
+.generator-page__section-heading {
+  color: var(--text-h);
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.generator-page__preferences {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+}
+
+.generator-page__generate {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.generator-page__generate-button {
+  min-width: 12rem;
+}
+
+.generator-page__spinner {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.generator-page__empty {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 0 0 1rem;
+  padding: 1rem;
+}
+
+.generator-page__empty-title {
+  color: var(--text-h);
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+
+.generator-page__empty-hint {
+  color: var(--text);
+  margin: 0;
+}
+
+.generator-page__suggestion {
+  margin-top: 1rem;
+}
+
+.generator-page__remaining {
+  color: var(--text);
+  font-size: 0.875rem;
+  margin: 0.75rem 0 0;
+  text-align: center;
+}
+
+@media (max-width: 36rem) {
+  .generator-page {
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "pbtResults": {
+    "25.2 Write property test for feedback sync round-trip (Property 34)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796830312171
+    }
+  },
+  "executionHistory": {
+    "20. Outfits pages and components": [
+      {
+        "executionId": "a5b4229a-9134-4f0c-81af-57ab91da128b",
+        "chatSessionId": "sess_dd988cda-3f40-4ce0-a9d9-889d35be1fbf",
+        "timestamp": 1796335429461
+      },
+      {
+        "executionId": "a5b4229a-9134-4f0c-81af-57ab91da128b",
+        "chatSessionId": "sess_dd988cda-3f40-4ce0-a9d9-889d35be1fbf",
+        "timestamp": 1796335623992
+      }
+    ],
+    "20.1 Implement outfit components in `src/components/outfit/`": [
+      {
+        "executionId": "a5b4229a-9134-4f0c-81af-57ab91da128b",
+        "chatSessionId": "sess_dd988cda-3f40-4ce0-a9d9-889d35be1fbf",
+        "timestamp": 1796335431517
+      },
+      {
+        "executionId": "a5b4229a-9134-4f0c-81af-57ab91da128b",
+        "chatSessionId": "sess_dd988cda-3f40-4ce0-a9d9-889d35be1fbf",
+        "timestamp": 1796335492090
+      }
+    ],
+    "20.2 Implement `OutfitsPage` in `src/pages/OutfitsPage.tsx`": [
+      {
+        "executionId": "a5b4229a-9134-4f0c-81af-57ab91da128b",
+        "chatSessionId": "sess_dd988cda-3f40-4ce0-a9d9-889d35be1fbf",
+        "timestamp": 1796335494451
+      },
+      {
+        "executionId": "a5b4229a-9134-4f0c-81af-57ab91da128b",
+        "chatSessionId": "sess_dd988cda-3f40-4ce0-a9d9-889d35be1fbf",
+        "timestamp": 1796335555392
+      }
+    ],
+    "20.3 Implement `OutfitDetailPage` in `src/pages/OutfitDetailPage.tsx`": [
+      {
+        "executionId": "a5b4229a-9134-4f0c-81af-57ab91da128b",
+        "chatSessionId": "sess_dd988cda-3f40-4ce0-a9d9-889d35be1fbf",
+        "timestamp": 1796335557511
+      },
+      {
+        "executionId": "a5b4229a-9134-4f0c-81af-57ab91da128b",
+        "chatSessionId": "sess_dd988cda-3f40-4ce0-a9d9-889d35be1fbf",
+        "timestamp": 1796335623891
+      }
+    ],
+    "23.1 Implement `SettingsPage` in `src/pages/SettingsPage.tsx`": [
+      {
+        "executionId": "f1493d02-56cd-412f-892f-9a345c5b3b41",
+        "chatSessionId": "sess_6a954a2e-337a-42e6-96a3-78ea01e89bd5",
+        "timestamp": 1796335951176
+      },
+      {
+        "executionId": "f1493d02-56cd-412f-892f-9a345c5b3b41",
+        "chatSessionId": "sess_6a954a2e-337a-42e6-96a3-78ea01e89bd5",
+        "timestamp": 1796336073721
+      }
+    ],
+    "23. Settings page": [
+      {
+        "executionId": "f1493d02-56cd-412f-892f-9a345c5b3b41",
+        "chatSessionId": "sess_6a954a2e-337a-42e6-96a3-78ea01e89bd5",
+        "timestamp": 1796336073801
+      }
+    ],
+    "22.1 Implement generator components in `src/components/generator/`": [
+      {
+        "executionId": "597be340-6ab6-4d87-8253-0159c43b43b5",
+        "chatSessionId": "sess_b6116ff0-7685-449e-a35c-2c643dae1381",
+        "timestamp": 1796828813233
+      },
+      {
+        "executionId": "597be340-6ab6-4d87-8253-0159c43b43b5",
+        "chatSessionId": "sess_b6116ff0-7685-449e-a35c-2c643dae1381",
+        "timestamp": 1796828890802
+      }
+    ],
+    "22.2 Implement `GeneratorPage` in `src/pages/GeneratorPage.tsx`": [
+      {
+        "executionId": "597be340-6ab6-4d87-8253-0159c43b43b5",
+        "chatSessionId": "sess_b6116ff0-7685-449e-a35c-2c643dae1381",
+        "timestamp": 1796828892871
+      },
+      {
+        "executionId": "597be340-6ab6-4d87-8253-0159c43b43b5",
+        "chatSessionId": "sess_b6116ff0-7685-449e-a35c-2c643dae1381",
+        "timestamp": 1796829315142
+      }
+    ],
+    "22. Generator page and components": [
+      {
+        "executionId": "597be340-6ab6-4d87-8253-0159c43b43b5",
+        "chatSessionId": "sess_b6116ff0-7685-449e-a35c-2c643dae1381",
+        "timestamp": 1796829315231
+      }
+    ],
+    "25.1 Wire `OutfitFeedback` write path in `outfitStore.ts` and `SyncService`": [
+      {
+        "executionId": "bc21c77d-7df1-40d3-a40b-5fae0983d143",
+        "chatSessionId": "sess_34f49cdf-da51-487b-a6b6-990b8123b698",
+        "timestamp": 1796830122979
+      },
+      {
+        "executionId": "bc21c77d-7df1-40d3-a40b-5fae0983d143",
+        "chatSessionId": "sess_34f49cdf-da51-487b-a6b6-990b8123b698",
+        "timestamp": 1796830154177
+      }
+    ],
+    "25. Outfit feedback scaffolding": [
+      {
+        "executionId": "bc21c77d-7df1-40d3-a40b-5fae0983d143",
+        "chatSessionId": "sess_34f49cdf-da51-487b-a6b6-990b8123b698",
+        "timestamp": 1796830154289
+      }
+    ],
+    "25.2 Write property test for feedback sync round-trip (Property 34)": [
+      {
+        "executionId": "2a920943-8779-475d-a1e0-473619e53731",
+        "chatSessionId": "sess_ac0b5922-227b-48d9-8aa7-1156a64ba3dc",
+        "timestamp": 1796830261757
+      },
+      {
+        "executionId": "2a920943-8779-475d-a1e0-473619e53731",
+        "chatSessionId": "sess_ac0b5922-227b-48d9-8aa7-1156a64ba3dc",
+        "timestamp": 1796830319082
+      }
+    ]
+  }
+}

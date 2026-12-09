@@ -1,0 +1,231 @@
+.wardrobe-filter-bar {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.wardrobe-filter-group {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin: 0;
+  min-width: 0;
+  padding: 0.65rem 0.8rem 0.8rem;
+}
+
+.wardrobe-filter-group legend {
+  color: var(--text-h);
+  font-size: 0.9rem;
+  padding-inline: 0.2rem;
+}
+
+.wardrobe-filter-option {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.wardrobe-filter-option input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.wardrobe-sort-bar {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.wardrobe-sort-bar select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-h);
+  font: inherit;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.wardrobe-sort-bar select:focus-visible,
+.wardrobe-filter-option input:focus-visible,
+.wardrobe-item-card__select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wardrobe-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  text-align: left;
+}
+
+.wardrobe-item-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: grid;
+  gap: 0.65rem;
+  overflow: hidden;
+  padding: 0.5rem;
+}
+
+.wardrobe-item-card__select {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.wardrobe-item-card__image {
+  aspect-ratio: 4 / 5;
+  background: var(--code-bg);
+  border-radius: 6px;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.wardrobe-item-card__details {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.65rem 0.2rem 0.2rem;
+}
+
+.wardrobe-item-card__name {
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.wardrobe-item-card__delete {
+  justify-self: end;
+}
+
+.wardrobe-item-form,
+.wardrobe-item-form__fields {
+  display: grid;
+  gap: 1rem;
+  text-align: left;
+}
+
+.wardrobe-item-form select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: var(--text-h);
+  font: inherit;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  width: 100%;
+}
+
+.wardrobe-image-picker,
+.wardrobe-style-tags {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.wardrobe-image-picker legend,
+.wardrobe-style-tags legend {
+  color: var(--text-h);
+  padding-inline: 0.2rem;
+}
+
+.wardrobe-image-picker__actions,
+.wardrobe-item-form__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.wardrobe-file-input {
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+.wardrobe-item-form__preview {
+  aspect-ratio: 4 / 5;
+  background: var(--code-bg);
+  border-radius: 8px;
+  max-height: 24rem;
+  object-fit: contain;
+  width: min(100%, 18rem);
+}
+
+.wardrobe-choice {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.wardrobe-choice input {
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.wardrobe-temperature-fields {
+  align-items: start;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.wardrobe-suggestion {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-top: 0.35rem;
+}
+
+.wardrobe-suggestion > span {
+  color: var(--text);
+  flex: 1 1 100%;
+  font-size: 0.9rem;
+}
+
+.wardrobe-item-form [role='alert'] {
+  color: #b42318;
+  margin: 0;
+}
+
+.wardrobe-item-form [role='status'] {
+  color: var(--text-h);
+  margin: 0;
+}
+
+.wardrobe-item-form select:focus-visible,
+.wardrobe-item-form input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 32rem) {
+  .wardrobe-temperature-fields {
+    grid-template-columns: 1fr;
+  }
+}

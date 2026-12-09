@@ -1,0 +1,91 @@
+.settings-page {
+  margin: 0 auto;
+  max-width: 36rem;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.settings-page__header {
+  margin-bottom: 1.25rem;
+}
+
+.settings-page__header h1 {
+  color: var(--text-h);
+  margin: 0;
+}
+
+.settings-page__section {
+  margin-bottom: 2rem;
+}
+
+.settings-page__section-title {
+  border-bottom: 1px solid var(--border);
+  color: var(--text-h);
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.settings-page__sign-out {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-h);
+}
+
+.settings-page__sign-out:hover:not(:disabled) {
+  background: var(--code-bg);
+  filter: none;
+}
+
+.preferences-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.preferences-form__group {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+
+.preferences-form__legend {
+  color: var(--text-h);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding-inline: 0.25rem;
+}
+
+.preferences-form__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.preferences-form__option {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.preferences-form__error {
+  color: #b42318;
+}
+
+.preferences-form__success {
+  color: var(--text-h);
+}
+
+@media (prefers-color-scheme: dark) {
+  .preferences-form__error {
+    color: #fda29b;
+  }
+}
+
+@media (max-width: 36rem) {
+  .settings-page {
+    padding: 1rem;
+  }
+}

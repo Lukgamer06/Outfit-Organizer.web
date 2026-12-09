@@ -1,0 +1,62 @@
+.auth-page {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-sizing: border-box;
+  color: var(--text);
+  margin: clamp(2rem, 8vh, 5rem) auto;
+  max-width: 28rem;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  text-align: left;
+  width: calc(100% - 2rem);
+}
+
+.auth-page h1 {
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.auth-tabs {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1.5rem;
+}
+
+.auth-tabs .ui-button {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  min-width: 0;
+  padding-inline: 0.4rem;
+}
+
+.auth-tabs .ui-button[aria-selected='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.auth-panel form {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-panel [role='alert'] {
+  color: #b42318;
+  margin: 0;
+}
+
+.auth-panel [role='status'] {
+  color: var(--text-h);
+  margin: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-panel [role='alert'] {
+    color: #fda29b;
+  }
+}

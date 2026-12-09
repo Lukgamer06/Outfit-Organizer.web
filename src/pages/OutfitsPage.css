@@ -1,0 +1,44 @@
+.outfits-page {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.outfits-page__header {
+  margin-bottom: 1.25rem;
+}
+
+.outfits-page__header h1 {
+  color: var(--text-h);
+  margin: 0;
+}
+
+.outfits-page__empty {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.outfits-page__error {
+  color: #b42318;
+}
+
+.outfits-page__add-button {
+  border-radius: 999px;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: var(--shadow);
+  min-height: 3.5rem;
+  padding-inline: 1.25rem;
+  position: fixed;
+  right: calc(1.25rem + env(safe-area-inset-right, 0px));
+  z-index: 1;
+}
+
+@media (max-width: 36rem) {
+  .outfits-page {
+    padding: 1rem;
+  }
+}
