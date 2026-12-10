@@ -118,29 +118,22 @@ describe('wardrobe components', () => {
 
   it('renders all filter groups and updates the store for a selected filter', () => {
     const filterBar = FilterBar()
-    const categoryGroup = findElements(
+    const colorGroup = findElements(
       filterBar,
       (element) =>
         typeof element.type === 'function' &&
-        element.props.name === 'categories',
+        element.props.name === 'colors',
     )[0]
-    const onChange = categoryGroup.props.onChange as (
+    const onChange = colorGroup.props.onChange as (
       selected: string[],
     ) => void
-    onChange(['Top'])
+    onChange(['Blue'])
 
     const markup = renderToStaticMarkup(filterBar)
-    expect(markup).toContain('<legend>Category</legend>')
-    expect(markup).toContain('<legend>Color</legend>')
-    expect(markup).toContain('<legend>Style tag</legend>')
-    expect(markup).toContain('<legend>Weather weight</legend>')
+    expect(markup).toContain('<legend>Colores</legend>')
+    expect(markup).toContain('<legend>Estilos</legend>')
+    expect(markup).toContain('<legend>Peso de la prenda</legend>')
     for (const option of [
-      'Top',
-      'Bottom',
-      'Dress',
-      'Footwear',
-      'Accessory',
-      'Outerwear',
       'Black',
       'White',
       'Gray',
@@ -166,7 +159,7 @@ describe('wardrobe components', () => {
       expect(markup).toContain(`value="${option}"`)
     }
     expect(wardrobeMocks.state.setFilters).toHaveBeenCalledWith({
-      categories: ['Top'],
+      colors: ['Blue'],
     })
   })
 

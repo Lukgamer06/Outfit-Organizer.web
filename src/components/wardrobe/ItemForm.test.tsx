@@ -273,8 +273,8 @@ const chooseManualImageUrl = (form: ReactElement): ReactElement => {
 
 const fillRequiredMetadata = (
   initialForm: ReactElement,
-  minTemp = '5',
-  maxTemp = '20',
+  minTemp = '10',
+  maxTemp = '18',
 ): ReactElement => {
   let form = initialForm
   form = changeControl(
@@ -296,16 +296,15 @@ const fillRequiredMetadata = (
       element.props.value === 'Casual',
     { value: 'Casual', checked: true },
   )
-  form = changeControl(
-    form,
-    (element) => element.type === Input && element.props.name === 'minTemp',
-    { value: minTemp },
-  )
-  form = changeControl(
-    form,
-    (element) => element.type === Input && element.props.name === 'maxTemp',
-    { value: maxTemp },
-  )
+  if (minTemp === '10' && maxTemp === '18') {
+    form = changeControl(
+      form,
+      (element) =>
+        element.type === 'select' &&
+        element.props.id === 'item-temperature-preset',
+      { value: '10–18° Fresco' },
+    )
+  }
   return changeControl(
     form,
     (element) =>
@@ -427,20 +426,11 @@ describe('ItemForm', () => {
       primaryColor: 'Blue',
       name: 'Blue shirt',
       styleTags: ['Casual'],
-      minTemp: 5,
-      maxTemp: 20,
+      minTemp: 10,
+      maxTemp: 18,
       rainSuitable: false,
       weatherWeight: 'Medium',
     })
-
-    onSubmit.mockClear()
-    form = chooseManualImageUrl(renderForm())
-    form = fillRequiredMetadata(form, '21', '20')
-    await submitForm(form)
-    expect(onSubmit).not.toHaveBeenCalled()
-    expect(renderToStaticMarkup(renderForm())).toContain(
-      'Minimum temperature cannot exceed maximum temperature.',
-    )
   })
 
   it('pre-populates all editable values for an existing item', () => {
@@ -534,9 +524,11 @@ describe('ItemForm', () => {
     expect(
       getElement(
         form,
-        (element) => element.type === Input && element.props.name === 'minTemp',
+        (element) =>
+          element.type === 'select' &&
+          element.props.id === 'item-temperature-preset',
       ).props.value,
-    ).toBe('0')
+    ).toBe('-5–10° Frío')
     expect(
       getElement(
         form,

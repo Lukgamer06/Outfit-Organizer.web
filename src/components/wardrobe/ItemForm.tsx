@@ -12,7 +12,7 @@ import type {
   StyleTag,
   WeatherWeight,
 } from '@/types'
-import { Button, Input, Spinner } from '@/components/common'
+import { Button, Input, ItemImage, Spinner } from '@/components/common'
 
 export type { ItemImageSource } from '@/types'
 
@@ -50,6 +50,36 @@ const styleTags: readonly StyleTag[] = [
 ]
 
 const weatherWeights: readonly WeatherWeight[] = ['Light', 'Medium', 'Heavy']
+const temperatureRanges = [
+  { min: '-5', max: '10', label: '-5–10° Frío' },
+  { min: '10', max: '18', label: '10–18° Fresco' },
+  { min: '15', max: '20', label: '15–20° Templado' },
+  { min: '18', max: '28', label: '18–28° Cálido' },
+  { min: '25', max: '40', label: '25–40° Calor' },
+] as const
+
+const getClosestTemperatureRange = (
+  minTemp: string,
+  maxTemp: string,
+): (typeof temperatureRanges)[number] | undefined => {
+  const min = Number(minTemp)
+  const max = Number(maxTemp)
+  if (!Number.isFinite(min) || !Number.isFinite(max)) return undefined
+
+  return temperatureRanges.reduce<(typeof temperatureRanges)[number] | undefined>(
+    (closest, range) => {
+      const distance =
+        Math.abs(min - Number(range.min)) +
+        Math.abs(max - Number(range.max))
+      if (!closest) return range
+      const closestDistance =
+        Math.abs(min - Number(closest.min)) +
+        Math.abs(max - Number(closest.max))
+      return distance < closestDistance ? range : closest
+    },
+    undefined,
+  )
+}
 const colorHex: Record<ColorTag, string> = {
   Black: '#17191f',
   White: '#ffffff',
@@ -102,6 +132,7 @@ export interface ItemFormProps {
   initialItem?: Item
   onSubmit: (values: ItemFormValues) => void | Promise<void>
   onCancel?: () => void
+  onDelete?: () => void | Promise<void>
 }
 
 const emptyFields = (): ItemFormFields => ({
@@ -225,6 +256,7 @@ export const ItemForm = ({
   initialItem,
   onSubmit,
   onCancel,
+  onDelete,
 }: ItemFormProps) => {
   const [fields, setFields] = useState<ItemFormFields>(() =>
     fieldsFromItem(initialItem),
@@ -568,11 +600,19 @@ export const ItemForm = ({
         )}
         {imagePickerError && <p role="alert">{imagePickerError}</p>}
         {imagePreviewUrl && (
-          <img
-            alt="Selected item preview"
-            className="wardrobe-item-form__preview"
-            src={imagePreviewUrl}
-          />
+          initialItem && !imageFile ? (
+            <ItemImage
+              alt="Vista previa de la prenda"
+              className="wardrobe-item-form__preview"
+              item={initialItem}
+            />
+          ) : (
+            <img
+              alt="Vista previa de la prenda"
+              className="wardrobe-item-form__preview"
+              src={imagePreviewUrl}
+            />
+          )
         )}
         <Button
           aria-label="Autotag with AI"
@@ -699,49 +739,32 @@ export const ItemForm = ({
           <select
             id="item-temperature-preset"
             onChange={(event) => {
-              const [min, max] = event.currentTarget.value.split('-')
-              if (min !== undefined && max !== undefined) {
-                updateField('minTemp', min)
-                updateField('maxTemp', max)
-              }
+              const range = temperatureRanges.find(
+                (candidate) => candidate.label === event.currentTarget.value,
+              )
+              if (!range) return
+              updateField('minTemp', range.min)
+              updateField('maxTemp', range.max)
             }}
-            value=""
+            value={
+              temperatureRanges.find(
+                (range) =>
+                  range.min === fields.minTemp && range.max === fields.maxTemp,
+              )?.label ??
+              getClosestTemperatureRange(
+                fields.minTemp,
+                fields.maxTemp,
+              )?.label ??
+              ''
+            }
           >
             <option value="">Seleccionar rango</option>
-            <option value="-5-10">-5–10° Frío</option>
-            <option value="10-18">10–18° Fresco</option>
-            <option value="15-20">15–20° Templado</option>
-            <option value="18-28">18–28° Cálido</option>
-            <option value="25-40">25–40° Calor</option>
+            {temperatureRanges.map((range) => (
+              <option key={range.label} value={range.label}>
+                {range.label}
+              </option>
+            ))}
           </select>
-        </div>
-        <div className="wardrobe-temperature-fields">
-          <Input
-            id="item-min-temp"
-            label="Temperatura mínima (°C)"
-            name="minTemp"
-            onChange={(event) =>
-              updateField('minTemp', event.currentTarget.value)
-            }
-            required
-            step={1}
-            type="number"
-            value={fields.minTemp}
-          />
-          {renderSuggestionControls('minTemp')}
-          <Input
-            id="item-max-temp"
-            label="Temperatura máxima (°C)"
-            name="maxTemp"
-            onChange={(event) =>
-              updateField('maxTemp', event.currentTarget.value)
-            }
-            required
-            step={1}
-            type="number"
-            value={fields.maxTemp}
-          />
-          {renderSuggestionControls('maxTemp')}
         </div>
 
         <div className="wardrobe-rain-control">
@@ -771,7 +794,7 @@ export const ItemForm = ({
         {renderSuggestionControls('rainSuitable')}
 
         <div className="ui-field">
-          <label htmlFor="item-weather-weight">Peso climático</label>
+          <label htmlFor="item-weather-weight">Peso de la prenda</label>
           <select
             id="item-weather-weight"
             name="weatherWeight"
@@ -795,7 +818,7 @@ export const ItemForm = ({
               </option>
             ))}
           </select>
-          <div className="wardrobe-weight-grid" aria-label="Peso climático">
+          <div className="wardrobe-weight-grid" aria-label="Peso de la prenda">
             {weatherWeights.map((weight) => (
               <button
                 aria-pressed={fields.weatherWeight === weight}
@@ -824,6 +847,16 @@ export const ItemForm = ({
         {onCancel && (
           <Button disabled={isSaving || isLoading} onClick={onCancel}>
             Cancel
+          </Button>
+        )}
+        {onDelete && (
+          <Button
+            className="wardrobe-item-form__delete"
+            disabled={isSaving || isLoading}
+            onClick={() => void onDelete()}
+            type="button"
+          >
+            Eliminar prenda
           </Button>
         )}
       </div>

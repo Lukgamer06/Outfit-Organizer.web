@@ -42,6 +42,19 @@
   margin: 0;
 }
 
+.wardrobe-filter-color {
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #dfe1e8;
+  display: inline-block;
+  height: 34px;
+  width: 34px;
+}
+
+.wardrobe-filter-option:has(input:checked) .wardrobe-filter-color {
+  box-shadow: 0 0 0 3px var(--brand);
+}
+
 .wardrobe-sort-bar {
   align-items: center;
   display: inline-flex;
@@ -451,8 +464,11 @@ label.wardrobe-choice[for='item-rain-suitable'] input:checked::after {
   width: 100%;
 }
 
-.wardrobe-item-form__actions button:nth-child(n+2) {
-  display: none;
+.wardrobe-item-form__delete {
+  background: #fff1f1 !important;
+  color: #ef4444 !important;
+  min-height: 52px;
+  order: 10;
 }
 
 .wardrobe-file-input {

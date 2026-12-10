@@ -94,7 +94,11 @@ export const normalizeDetectedColor = (
   const normalized = normalizeColorName(detectedColor)
   const directMatch = colors.find((color) => color.toLowerCase() === normalized)
 
-  return directMatch ?? colorAliases[normalized]
+  if (directMatch) return directMatch
+  if (!Object.prototype.hasOwnProperty.call(colorAliases, normalized)) {
+    return undefined
+  }
+  return colorAliases[normalized]
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

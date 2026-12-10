@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { OutfitBoard } from '@/components/board/OutfitBoard'
-import { ItemImage, Modal, Spinner } from '@/components/common'
+import { Button, ItemImage, Modal, Spinner } from '@/components/common'
 import { OutfitForm } from '@/components/outfit'
 import { db } from '@/db/dexie'
 import { useAuthStore } from '@/stores/authStore'
@@ -15,11 +15,13 @@ const errorMessage = (reason: unknown): string =>
 
 export const OutfitDetailPage = () => {
   const { id } = useParams<{ id: string }>()
+  const navigate = useNavigate()
 
   const storeOutfits = useOutfitStore((state) => state.outfits)
   const loadOutfits = useOutfitStore((state) => state.loadOutfits)
   const toggleFavorite = useOutfitStore((state) => state.toggleFavorite)
   const submitFeedback = useOutfitStore((state) => state.submitFeedback)
+  const deleteOutfit = useOutfitStore((state) => state.deleteOutfit)
   const storeItems = useWardrobeStore((state) => state.items)
   const loadItems = useWardrobeStore((state) => state.loadItems)
 
@@ -29,6 +31,7 @@ export const OutfitDetailPage = () => {
   const [loading, setLoading] = useState(true)
   const [pageError, setPageError] = useState<string | null>(null)
   const [isEditOpen, setEditOpen] = useState(false)
+  const [isDeleting, setDeleting] = useState(false)
   const isMounted = useRef(false)
   const loadRequestId = useRef(0)
 
@@ -158,6 +161,21 @@ export const OutfitDetailPage = () => {
     }
   }
 
+  const handleDelete = async () => {
+    if (!id) return
+    setPageError(null)
+    setDeleting(true)
+    try {
+      await deleteOutfit(id)
+      if (isMounted.current) navigate('/outfits')
+    } catch (reason: unknown) {
+      if (isMounted.current) {
+        setDeleting(false)
+        setPageError(errorMessage(reason))
+      }
+    }
+  }
+
   const handleEditSuccess = () => {
     if (!isMounted.current) return
     setEditOpen(false)
@@ -275,6 +293,14 @@ export const OutfitDetailPage = () => {
           ♢
         </button>
       </section>
+      <Button
+        className="outfit-detail-page__delete"
+        disabled={isDeleting}
+        onClick={() => void handleDelete()}
+        type="button"
+      >
+        {isDeleting ? 'Eliminando…' : 'Eliminar outfit'}
+      </Button>
 
       <Modal
         isOpen={isEditOpen}

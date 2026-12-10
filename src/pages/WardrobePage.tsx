@@ -30,8 +30,8 @@ export const WardrobePage = () => {
   const [isFiltersOpen, setFiltersOpen] = useState(false)
   const categories: Array<{ value: ItemCategory | ''; label: string }> = [
     { value: '', label: 'Todo' },
-    { value: 'Top', label: 'Superiores' },
-    { value: 'Bottom', label: 'Inferiores' },
+    { value: 'Top', label: 'Top' },
+    { value: 'Bottom', label: 'Bottom' },
     { value: 'Dress', label: 'Vestidos' },
     { value: 'Footwear', label: 'Calzado' },
     { value: 'Accessory', label: 'Accesorios' },
@@ -182,11 +182,19 @@ export const WardrobePage = () => {
       <Modal
         isOpen={isFormOpen}
         onClose={closeForm}
-        title={selectedItem ? 'Edit item' : 'Add item'}
+        title={selectedItem ? 'Editar prenda' : 'Nueva prenda'}
       >
         <ItemForm
           initialItem={selectedItem}
           onCancel={closeForm}
+          onDelete={
+            selectedItem
+              ? async () => {
+                  await handleDelete(selectedItem)
+                  closeForm()
+                }
+              : undefined
+          }
           onSubmit={handleSubmit}
         />
       </Modal>

@@ -1,14 +1,5 @@
 import { useWardrobeStore } from '@/stores/wardrobeStore'
-import type { ColorTag, ItemCategory, StyleTag, WeatherWeight } from '@/types'
-
-const categories: readonly ItemCategory[] = [
-  'Top',
-  'Bottom',
-  'Dress',
-  'Footwear',
-  'Accessory',
-  'Outerwear',
-]
+import type { ColorTag, StyleTag, WeatherWeight } from '@/types'
 
 const colors: readonly ColorTag[] = [
   'Black',
@@ -35,6 +26,33 @@ const styleTags: readonly StyleTag[] = [
 ]
 
 const weatherWeights: readonly WeatherWeight[] = ['Light', 'Medium', 'Heavy']
+const colorHex: Record<ColorTag, string> = {
+  Black: '#17191f',
+  White: '#ffffff',
+  Gray: '#9aa0a6',
+  Blue: '#4c66d9',
+  Red: '#ef4444',
+  Green: '#22a06b',
+  Brown: '#8b5a36',
+  Beige: '#dfc89f',
+  Pink: '#f4a5b7',
+  Purple: '#7c4db1',
+  Yellow: '#e8bf32',
+  Orange: '#ed8a42',
+}
+const styleLabels: Record<StyleTag, string> = {
+  Casual: 'Casual',
+  Formal: 'Formal',
+  Sport: 'Deportivo',
+  Streetwear: 'Streetwear',
+  Business: 'Business',
+  Party: 'Fiesta',
+}
+const weightLabels: Record<WeatherWeight, string> = {
+  Light: 'Ligero',
+  Medium: 'Medio',
+  Heavy: 'Pesado',
+}
 
 interface FilterGroupProps<T extends string> {
   name: string
@@ -67,7 +85,19 @@ const FilterGroup = <T extends string>({
           type="checkbox"
           value={option}
         />
-        {option}
+        {name === 'colors' ? (
+          <span
+            aria-label={option}
+            className="wardrobe-filter-color"
+            style={{ backgroundColor: colorHex[option as ColorTag] }}
+          />
+        ) : name === 'styleTags' ? (
+          styleLabels[option as StyleTag]
+        ) : name === 'weatherWeights' ? (
+          weightLabels[option as WeatherWeight]
+        ) : (
+          option
+        )}
       </label>
     ))}
   </fieldset>
@@ -84,28 +114,21 @@ export const FilterBar = () => {
       role="group"
     >
       <FilterGroup
-        legend="Category"
-        name="categories"
-        onChange={(selected) => setFilters({ categories: selected })}
-        options={categories}
-        selected={filters.categories}
-      />
-      <FilterGroup
-        legend="Color"
+        legend="Colores"
         name="colors"
         onChange={(selected) => setFilters({ colors: selected })}
         options={colors}
         selected={filters.colors}
       />
       <FilterGroup
-        legend="Style tag"
+        legend="Estilos"
         name="styleTags"
         onChange={(selected) => setFilters({ styleTags: selected })}
         options={styleTags}
         selected={filters.styleTags}
       />
       <FilterGroup
-        legend="Weather weight"
+        legend="Peso de la prenda"
         name="weatherWeights"
         onChange={(selected) => setFilters({ weatherWeights: selected })}
         options={weatherWeights}
