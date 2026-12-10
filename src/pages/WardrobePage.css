@@ -1,7 +1,7 @@
 .wardrobe-page {
   margin: 0 auto;
   max-width: 72rem;
-  padding: 2rem 1.5rem;
+  padding: 56px 20px 110px;
   text-align: left;
 }
 
@@ -11,6 +11,8 @@
 
 .wardrobe-page__header h1 {
   color: var(--text-heading);
+  font-size: 34px;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
@@ -58,7 +60,7 @@
 
 @media (max-width: 36rem) {
   .wardrobe-page {
-    padding: 1rem;
+    padding: 56px 20px 110px;
   }
 
   .wardrobe-page__controls {

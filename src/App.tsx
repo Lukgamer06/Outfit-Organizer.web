@@ -24,12 +24,74 @@ export const ProtectedLayout = () => {
   if (!session) return <Navigate replace to="/auth" />
 
   const destinations = [
-    { label: 'Wardrobe', shortLabel: 'Wardrobe', to: '/wardrobe', icon: 'W' },
-    { label: 'Outfits', shortLabel: 'Outfits', to: '/outfits', icon: 'O' },
-    { label: 'Generator', shortLabel: 'Generate', to: '/generator', icon: 'G' },
-    { label: 'Calendar', shortLabel: 'Calendar', to: '/calendar', icon: 'C' },
-    { label: 'Settings', shortLabel: 'Settings', to: '/settings', icon: 'S' },
+    {
+      label: 'Wardrobe',
+      shortLabel: 'Wardrobe',
+      to: '/wardrobe',
+      icon: 'wardrobe',
+    },
+    {
+      label: 'Outfits',
+      shortLabel: 'Outfits',
+      to: '/outfits',
+      icon: 'outfits',
+    },
+    {
+      label: 'Generator',
+      shortLabel: 'Generate',
+      to: '/generator',
+      icon: 'generator',
+    },
+    {
+      label: 'Calendar',
+      shortLabel: 'Calendar',
+      to: '/calendar',
+      icon: 'calendar',
+    },
+    {
+      label: 'Settings',
+      shortLabel: 'Settings',
+      to: '/settings',
+      icon: 'settings',
+    },
   ]
+
+  const NavigationIcon = ({ name }: { name: string }) => (
+    <svg aria-hidden="true" height="26" viewBox="0 0 24 24" width="26">
+      {name === 'wardrobe' && (
+        <>
+          <path d="M12 9.2V8a2.2 2.2 0 1 0-2.2-2.2" />
+          <path d="M12 9.2 3.6 15.3a1.2 1.2 0 0 0 .7 2.2h15.4a1.2 1.2 0 0 0 .7-2.2L12 9.2Z" />
+        </>
+      )}
+      {name === 'outfits' && (
+        <>
+          <rect height="7" rx="2" width="7" x="4" y="4" />
+          <rect height="7" rx="2" width="7" x="13" y="4" />
+          <rect height="7" rx="2" width="7" x="4" y="13" />
+          <rect height="7" rx="2" width="7" x="13" y="13" />
+        </>
+      )}
+      {name === 'generator' && (
+        <>
+          <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+          <path d="m19 16 .7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16Z" />
+        </>
+      )}
+      {name === 'calendar' && (
+        <>
+          <rect height="14.5" rx="3" width="16" x="4" y="5.5" />
+          <path d="M4 10h16M8.5 3.5v3M15.5 3.5v3" />
+        </>
+      )}
+      {name === 'settings' && (
+        <>
+          <circle cx="12" cy="9" r="3.5" />
+          <path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" />
+        </>
+      )}
+    </svg>
+  )
 
   return (
     <div className="app-shell">
@@ -53,7 +115,7 @@ export const ProtectedLayout = () => {
               to={destination.to}
             >
               <span className="app-nav-link__icon" aria-hidden="true">
-                {destination.icon}
+                <NavigationIcon name={destination.icon} />
               </span>
               <span>{destination.label}</span>
             </NavLink>
@@ -75,7 +137,7 @@ export const ProtectedLayout = () => {
             to={destination.to}
           >
             <span className="app-bottom-link__icon" aria-hidden="true">
-              {destination.icon}
+              <NavigationIcon name={destination.icon} />
             </span>
             <span>{destination.shortLabel}</span>
           </NavLink>

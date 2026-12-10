@@ -1,16 +1,16 @@
 :root {
-  --text: #68645f;
-  --text-muted: #777269;
-  --text-heading: #26231f;
+  --text: #636366;
+  --text-muted: #636366;
+  --text-heading: #1c1c1e;
   --text-h: var(--text-heading);
-  --bg: #f7f4ee;
-  --surface: #fffdf9;
+  --bg: #f2f2f7;
+  --surface: #ffffff;
   --surface-raised: #ffffff;
-  --border: #e5e0d6;
+  --border: rgba(60, 60, 67, 0.12);
   --code-bg: #f1ede4;
-  --brand: #b56d52;
-  --brand-dark: #995941;
-  --brand-soft: #f2dfd4;
+  --brand: #3f51d9;
+  --brand-dark: #3445bd;
+  --brand-soft: #e8eafc;
   --accent: var(--brand);
   --accent-bg: var(--brand-soft);
   --accent-border: #d9aa96;
@@ -90,8 +90,8 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  line-height: 1;
+  font-size: clamp(2.125rem, 5vw, 3.25rem);
+  line-height: 1.15;
   margin: 0;
 }
 

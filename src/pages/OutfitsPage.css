@@ -1,7 +1,7 @@
 .outfits-page {
   margin: 0 auto;
   max-width: 72rem;
-  padding: 2rem 1.5rem;
+  padding: 56px 20px 110px;
   text-align: left;
 }
 
@@ -11,6 +11,8 @@
 
 .outfits-page__header h1 {
   color: var(--text-h);
+  font-size: 34px;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
@@ -45,6 +47,6 @@
 
 @media (max-width: 36rem) {
   .outfits-page {
-    padding: 1rem;
+    padding: 56px 20px 110px;
   }
 }

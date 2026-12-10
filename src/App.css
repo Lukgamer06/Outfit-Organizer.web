@@ -15,15 +15,16 @@
 
 .app-bottom-nav {
   align-items: stretch;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  background: rgba(249, 249, 251, 0.88);
   border-top: 1px solid var(--border);
   bottom: 0;
   display: grid;
+  height: calc(83px + env(safe-area-inset-bottom, 0px));
   grid-template-columns: repeat(5, minmax(0, 1fr));
   left: 0;
-  padding: 0.35rem max(0.25rem, env(safe-area-inset-right, 0px))
-    calc(0.35rem + env(safe-area-inset-bottom, 0px))
-    max(0.25rem, env(safe-area-inset-left, 0px));
+  padding: 8px max(6px, env(safe-area-inset-right, 0px))
+    calc(8px + env(safe-area-inset-bottom, 0px))
+    max(6px, env(safe-area-inset-left, 0px));
   position: fixed;
   right: 0;
   z-index: 30;
@@ -33,15 +34,15 @@
 
 .app-bottom-link {
   align-items: center;
-  border-radius: 0.75rem;
+  border-radius: 12px;
   color: var(--text-muted);
   display: flex;
   flex-direction: column;
-  font-size: 0.68rem;
-  font-weight: 700;
-  gap: 0.18rem;
+  font-size: 10px;
+  font-weight: 600;
+  gap: 3px;
   justify-content: center;
-  min-height: 3.7rem;
+  height: 49px;
   text-decoration: none;
   transition:
     color 120ms ease,
@@ -58,6 +59,17 @@
   height: 1.55rem;
   justify-content: center;
   width: 1.55rem;
+}
+
+.app-bottom-link__icon svg,
+.app-nav-link__icon svg {
+  fill: none;
+  height: 26px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  width: 26px;
 }
 
 .app-bottom-link--active {

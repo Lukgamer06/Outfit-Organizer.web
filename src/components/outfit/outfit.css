@@ -2,7 +2,7 @@
 .outfit-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 0.9rem;
+  border-radius: 20px;
   display: grid;
   gap: 0.65rem;
   overflow: hidden;
@@ -66,7 +66,7 @@
 /* OutfitGrid */
 .outfit-grid {
   display: grid;
-  gap: 1rem;
+  gap: 12px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
   text-align: left;
 }

@@ -2,7 +2,7 @@
   align-items: center;
   background: var(--brand);
   border: 1px solid var(--brand);
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   color: #fff;
   cursor: pointer;
   display: inline-flex;
@@ -52,7 +52,7 @@
 .ui-input {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 10px;
   box-sizing: border-box;
   color: var(--text-h);
   font: inherit;

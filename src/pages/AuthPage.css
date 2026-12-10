@@ -1,10 +1,10 @@
 .auth-page {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 16px;
   box-sizing: border-box;
   color: var(--text);
-  margin: clamp(2rem, 8vh, 5rem) auto;
+  margin: clamp(2rem, 8vh, 6rem) auto;
   max-width: 28rem;
   padding: clamp(1.25rem, 5vw, 2rem);
   text-align: left;

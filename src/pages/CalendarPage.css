@@ -2,12 +2,14 @@
   margin: 0 auto;
   max-width: 72rem;
   overflow-x: auto;
-  padding: 2rem 1.5rem;
+  padding: 56px 20px 110px;
   text-align: left;
 }
 
 .calendar-page__header h1 {
   color: var(--text-h);
+  font-size: 34px;
+  letter-spacing: -0.02em;
   margin: 0 0 1.25rem;
 }
 
@@ -67,7 +69,7 @@
 
 @media (max-width: 36rem) {
   .calendar-page {
-    padding: 1rem;
+    padding: 56px 12px 110px;
   }
 
   .calendar-page__toolbar {
