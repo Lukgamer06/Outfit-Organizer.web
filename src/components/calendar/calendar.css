@@ -124,6 +124,20 @@
 
 @media (max-width: 36rem) {
   .calendar-grid {
-    min-width: 35rem;
+    gap: 2px;
+  }
+
+  .calendar-grid__weekdays,
+  .calendar-grid__week {
+    gap: 2px;
+  }
+
+  .calendar-cell {
+    min-height: 52px;
+  }
+
+  .calendar-cell--today .calendar-cell__select {
+    max-height: 38px;
+    max-width: 38px;
   }
 }

@@ -101,7 +101,7 @@ describe('calendar components', () => {
 
     expect(cells).toHaveLength(31)
     expect(findElements(month, (element) => element.type === 'div' && element.props.role === 'row'))
-      .toHaveLength(6)
+      .toHaveLength(7)
     expect(markup.match(/role="columnheader"/g)).toHaveLength(7)
     expect(markup.match(/<time /g)).toHaveLength(31)
     expect(markup.match(/<canvas/g)).toHaveLength(1)
@@ -130,9 +130,9 @@ describe('calendar components', () => {
     const markup = renderToStaticMarkup(week)
 
     expect(dates).toHaveLength(7)
-    expect(dates[0].getDay()).toBe(0)
-    expect(dates[0].getDate()).toBe(8)
-    expect(dates[6].getDate()).toBe(14)
+    expect(dates[0].getDay()).toBe(1)
+    expect(dates[0].getDate()).toBe(9)
+    expect(dates[6].getDate()).toBe(15)
     expect(markup.match(/role="columnheader"/g)).toHaveLength(7)
     expect(markup.match(/<time /g)).toHaveLength(7)
     expect(markup.match(/<canvas/g)).toHaveLength(1)

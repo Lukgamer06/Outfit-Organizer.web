@@ -20,8 +20,9 @@ export const CalendarMonth = ({
   const year = viewDate.getFullYear()
   const month = viewDate.getMonth()
   const firstDay = new Date(year, month, 1)
+  const mondayOffset = (firstDay.getDay() + 6) % 7
   const daysInMonth = new Date(year, month + 1, 0).getDate()
-  const rowCount = Math.ceil((firstDay.getDay() + daysInMonth) / 7)
+  const rowCount = Math.ceil((mondayOffset + daysInMonth) / 7)
   const today = new Date()
   const assignmentByDate = new Map(
     assignments.map((assignment) => [assignment.date, assignment]),
@@ -50,7 +51,7 @@ export const CalendarMonth = ({
         {Array.from({ length: rowCount }, (_, row) => (
           <div className="calendar-grid__week" key={row} role="row">
             {Array.from({ length: 7 }, (_, column) => {
-              const day = row * 7 + column - firstDay.getDay() + 1
+              const day = row * 7 + column - mondayOffset + 1
               if (day < 1 || day > daysInMonth) {
                 return (
                   <div

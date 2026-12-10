@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 const subscribe = (onStoreChange: () => void): (() => void) => {
+  if (typeof window === 'undefined') return () => {}
   window.addEventListener('online', onStoreChange)
   window.addEventListener('offline', onStoreChange)
 
@@ -10,7 +11,9 @@ const subscribe = (onStoreChange: () => void): (() => void) => {
   }
 }
 
-const getSnapshot = (): boolean => navigator.onLine
+const getSnapshot = (): boolean =>
+  typeof navigator === 'undefined' ? true : navigator.onLine
+const getServerSnapshot = (): boolean => true
 
 export const useOnlineStatus = (): boolean =>
-  useSyncExternalStore(subscribe, getSnapshot)
+  useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)

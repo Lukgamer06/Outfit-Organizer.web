@@ -1,7 +1,7 @@
 .calendar-page {
   margin: 0 auto;
   max-width: 390px;
-  overflow-x: auto;
+  overflow-x: hidden;
   padding: 44px 20px 110px;
   text-align: left;
 }

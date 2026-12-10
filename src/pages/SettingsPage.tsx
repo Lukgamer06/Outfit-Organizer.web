@@ -3,7 +3,8 @@ import { PreferencesForm } from '@/components/generator/PreferencesForm'
 import { useAuthStore } from '@/stores/authStore'
 import { db } from '@/db/dexie'
 import { syncService } from '@/services/syncService'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 import './SettingsPage.css'
 
 export const SettingsPage = () => {
@@ -12,40 +13,39 @@ export const SettingsPage = () => {
   const session = useAuthStore((state) => state.session)
   const [pendingCount, setPendingCount] = useState(0)
   const [isSyncing, setSyncing] = useState(false)
+  const isOnline = useOnlineStatus()
+
+  const refreshPendingCount = useCallback(async () => {
+    const userId = session?.user.id
+    if (!userId) return
+    const [items, outfits, assignments, feedback, preferences, pendingDeletes] =
+      await Promise.all([
+        db.items.where('syncStatus').equals('pending').toArray(),
+        db.outfits.where('syncStatus').equals('pending').toArray(),
+        db.assignments.where('syncStatus').equals('pending').toArray(),
+        db.outfitFeedback.where('syncStatus').equals('pending').toArray(),
+        db.preferences.filter((profile) => profile.syncStatus === 'pending').toArray(),
+        db.pendingDeletes.toArray(),
+      ])
+    setPendingCount(
+      items.filter((row) => row.userId === userId).length +
+        outfits.filter((row) => row.userId === userId).length +
+        assignments.filter((row) => row.userId === userId).length +
+        feedback.filter((row) => row.userId === userId).length +
+        preferences.filter((row) => row.userId === userId).length +
+        pendingDeletes.length,
+    )
+  }, [session?.user.id])
 
   useEffect(() => {
-    let active = true
-    const refresh = async () => {
-      const userId = session?.user.id
-      if (!userId) return
-      const [items, outfits, assignments, feedback, preferences] =
-        await Promise.all([
-          db.items.where('syncStatus').equals('pending').toArray(),
-          db.outfits.where('syncStatus').equals('pending').toArray(),
-          db.assignments.where('syncStatus').equals('pending').toArray(),
-          db.outfitFeedback.where('syncStatus').equals('pending').toArray(),
-          db.preferences.filter((profile) => profile.syncStatus === 'pending').toArray(),
-        ])
-      if (!active) return
-      setPendingCount(
-        items.filter((row) => row.userId === userId).length +
-          outfits.filter((row) => row.userId === userId).length +
-          assignments.filter((row) => row.userId === userId).length +
-          feedback.filter((row) => row.userId === userId).length +
-          preferences.filter((row) => row.userId === userId).length,
-      )
-    }
-    void refresh()
-    return () => {
-      active = false
-    }
-  }, [session?.user.id])
+    void refreshPendingCount()
+  }, [refreshPendingCount])
 
   const handleSync = async () => {
     setSyncing(true)
     try {
       await syncService.flushPending()
-      setPendingCount(0)
+      await refreshPendingCount()
     } finally {
       setSyncing(false)
     }
@@ -73,11 +73,17 @@ export const SettingsPage = () => {
           <span aria-hidden="true">↻</span>
           <div>
             <strong>{pendingCount} cambios pendientes</strong>
-            <p>Se enviarán cuando haya conexión</p>
+            <p>
+              {isOnline
+                ? pendingCount > 0
+                  ? 'Listos para sincronizar'
+                  : 'Todos los cambios están sincronizados'
+                : 'Se enviarán cuando haya conexión'}
+            </p>
           </div>
         </div>
         <button
-          disabled={isSyncing}
+          disabled={isSyncing || !isOnline}
           onClick={() => void handleSync()}
           type="button"
         >
