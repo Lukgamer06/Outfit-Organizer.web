@@ -130,7 +130,11 @@ export const OutfitsPage = () => {
   return (
     <main className="outfits-page">
       <header className="outfits-page__header">
-        <h1>Outfits</h1>
+        <div className="outfits-page__header-content">
+          <h1>Outfits</h1>
+          <p>{outfits.length} outfits</p>
+        </div>
+
         <Button
           aria-label="Crear outfit"
           className="outfits-page__add-button"
@@ -138,8 +142,8 @@ export const OutfitsPage = () => {
         >
           +
         </Button>
-        <p>{outfits.length} outfits</p>
       </header>
+
       <nav aria-label="Outfit filters" className="outfits-page__tabs">
         <button
           aria-selected={activeTab === 'all'}
@@ -149,6 +153,7 @@ export const OutfitsPage = () => {
         >
           Todos
         </button>
+
         <button
           aria-selected={activeTab === 'favorites'}
           onClick={() => setActiveTab('favorites')}
@@ -165,7 +170,9 @@ export const OutfitsPage = () => {
         </p>
       )}
 
-      {loading && !pageError && <Spinner label="Loading outfits" />}
+      {loading && !pageError && (
+        <Spinner label="Loading outfits" />
+      )}
 
       {!loading && outfits.length === 0 && (
         <p className="outfits-page__empty">
@@ -186,8 +193,11 @@ export const OutfitsPage = () => {
         />
       )}
 
-
-      <Modal isOpen={isFormOpen} onClose={closeForm} title="Create outfit">
+      <Modal
+        isOpen={isFormOpen}
+        onClose={closeForm}
+        title="Create outfit"
+      >
         <OutfitForm
           onCancel={closeForm}
           onSuccess={() => void handleFormSuccess()}
