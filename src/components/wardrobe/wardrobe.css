@@ -6,6 +6,13 @@
   text-align: left;
 }
 
+.wardrobe-item-card__placeholder {
+  background: #ececf1;
+  display: block;
+  height: 148px;
+  width: 100%;
+}
+
 .wardrobe-filter-group {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -62,7 +69,7 @@
 .wardrobe-grid {
   display: grid;
   gap: 12px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   text-align: left;
 }
 
@@ -90,7 +97,8 @@
 }
 
 .wardrobe-item-card__image {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: auto;
+  height: 148px;
   background: var(--code-bg);
   border-radius: 6px;
   display: block;

@@ -1,6 +1,6 @@
 .outfits-page {
   margin: 0 auto;
-  max-width: 72rem;
+  max-width: 390px;
   padding: 56px 20px 110px;
   text-align: left;
 }
@@ -31,6 +31,16 @@
 .outfits-page__add-button {
   border-radius: 999px;
   bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  background: var(--brand-soft) !important;
+  border: 0 !important;
+  border-radius: 22px !important;
+  color: var(--brand) !important;
+  font-size: 24px !important;
+  height: 44px;
+  min-height: 44px !important;
+  padding: 0 !important;
+  right: calc(50% - 175px);
+  width: 44px;
   box-shadow: var(--shadow);
   min-height: 3.5rem;
   padding-inline: 1.25rem;

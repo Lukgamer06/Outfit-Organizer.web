@@ -1,4 +1,4 @@
-import { Badge, Button } from '@/components/common'
+import { Badge } from '@/components/common'
 import type { Item } from '@/types'
 
 export interface ItemCardProps {
@@ -7,8 +7,16 @@ export interface ItemCardProps {
   onDelete: (item: Item) => void
 }
 
-export const ItemCard = ({ item, onSelect, onDelete }: ItemCardProps) => {
-  const displayName = item.name || `${item.category} item`
+export const ItemCard = ({ item, onSelect }: ItemCardProps) => {
+  const displayName = item.name || item.category
+  const categoryNames: Partial<Record<Item['category'], string>> = {
+    Top: 'Top',
+    Bottom: 'Bottom',
+    Dress: 'Vestido',
+    Footwear: 'Calzado',
+    Accessory: 'Accesorio',
+    Outerwear: 'Abrigo',
+  }
 
   return (
     <article className="wardrobe-item-card">
@@ -18,25 +26,26 @@ export const ItemCard = ({ item, onSelect, onDelete }: ItemCardProps) => {
         onClick={() => onSelect(item)}
         type="button"
       >
-        <img
-          alt={displayName}
-          className="wardrobe-item-card__image"
-          src={item.imageUrl}
-        />
+        {item.imageUrl ? (
+          <img
+            alt={displayName}
+            className="wardrobe-item-card__image"
+            src={item.imageUrl}
+          />
+        ) : (
+          <span
+            aria-label={`${displayName}, sin imagen`}
+            className="wardrobe-item-card__placeholder"
+            role="img"
+          />
+        )}
         <span className="wardrobe-item-card__details">
-          <Badge>{item.category}</Badge>
+          <Badge>{categoryNames[item.category]}</Badge>
           {item.name && (
             <span className="wardrobe-item-card__name">{item.name}</span>
           )}
         </span>
       </button>
-      <Button
-        aria-label={`Delete ${displayName}`}
-        className="wardrobe-item-card__delete"
-        onClick={() => onDelete(item)}
-      >
-        Delete
-      </Button>
     </article>
   )
 }

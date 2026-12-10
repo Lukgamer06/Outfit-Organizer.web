@@ -142,7 +142,7 @@ describe('AuthPage', () => {
 
   it('renders the login tab and calls signIn with entered credentials', async () => {
     let page = renderPage()
-    expect(renderToStaticMarkup(page)).toContain('Welcome back')
+    expect(renderToStaticMarkup(page)).toContain('Digital Wardrobe')
 
     page = changeField(page, 'email', 'person@example.com')
     page = changeField(page, 'password', 'password123')

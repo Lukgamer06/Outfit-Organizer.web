@@ -102,7 +102,7 @@ export const OutfitsPage = () => {
 
       {!loading && outfits.length === 0 && (
         <p className="outfits-page__empty">
-          No outfits yet. Create one to get started.
+          No hay outfits todavía. Crea uno para empezar.
         </p>
       )}
 
@@ -116,15 +116,18 @@ export const OutfitsPage = () => {
       )}
 
       <Button
-        aria-label="Add outfit"
+        aria-label="Crear outfit"
         className="outfits-page__add-button"
         onClick={openForm}
       >
-        Add outfit
+        +
       </Button>
 
       <Modal isOpen={isFormOpen} onClose={closeForm} title="Create outfit">
-        <OutfitForm onCancel={closeForm} onSuccess={() => void handleFormSuccess()} />
+        <OutfitForm
+          onCancel={closeForm}
+          onSuccess={() => void handleFormSuccess()}
+        />
       </Modal>
     </main>
   )

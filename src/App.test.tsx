@@ -125,7 +125,7 @@ describe('App routing', () => {
     ['/outfits/outfit-1', 'Outfit details'],
     ['/calendar', 'Calendar'],
     ['/generator', 'Generator'],
-    ['/settings', 'Settings'],
+    ['/settings', 'Ajustes'],
   ])('renders the protected route at %s', (path, title) => {
     const markup = renderToStaticMarkup(
       <MemoryRouter initialEntries={[path]}>
@@ -155,6 +155,6 @@ describe('App routing', () => {
       </MemoryRouter>,
     )
 
-    expect(markup).toContain('Welcome back')
+    expect(markup).toContain('Digital Wardrobe')
   })
 })

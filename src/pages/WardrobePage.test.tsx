@@ -101,8 +101,8 @@ const wardrobeMocks = vi.hoisted(() => {
     setFilters: vi.fn(),
     setSortKey: vi.fn(),
   }
-  const useWardrobeStore = vi.fn(
-    (selector: (value: typeof state) => unknown) => selector(state),
+  const useWardrobeStore = vi.fn((selector: (value: typeof state) => unknown) =>
+    selector(state),
   )
 
   return { state, useWardrobeStore }
@@ -159,7 +159,8 @@ const getElement = (
   predicate: (element: TestElement) => boolean,
 ): TestElement => {
   const element = findElements(node, predicate)[0]
-  if (!element) throw new Error('Expected wardrobe page element was not rendered.')
+  if (!element)
+    throw new Error('Expected wardrobe page element was not rendered.')
   return element
 }
 
@@ -252,7 +253,9 @@ describe('WardrobePage', () => {
     let page = renderPage()
     const addButton = getElement(
       page,
-      (element) => element.type === Button && element.props['aria-label'] === 'Add item',
+      (element) =>
+        element.type === Button &&
+        element.props['aria-label'] === 'Añadir prenda',
     )
     ;(addButton.props.onClick as () => void)()
     page = renderPage()
@@ -264,8 +267,10 @@ describe('WardrobePage', () => {
     expect(wardrobeMocks.state.addItem).toHaveBeenCalledWith({
       ...itemFormValues,
     })
-    expect(getElement(renderPage(), (element) => element.type === Modal).props.isOpen)
-      .toBe(false)
+    expect(
+      getElement(renderPage(), (element) => element.type === Modal).props
+        .isOpen,
+    ).toBe(false)
   })
 
   it('opens the selected item for editing and saves changes through the store', async () => {
@@ -280,16 +285,20 @@ describe('WardrobePage', () => {
     expect(formProps.initialItem).toBe(item)
     await formProps.onSubmit(itemFormValues)
 
-    expect(wardrobeMocks.state.updateItem).toHaveBeenCalledWith(item.id, {
-      category: 'Top',
-      primaryColor: 'Red',
-      name: 'Red shirt',
-      styleTags: ['Casual'],
-      minTemp: 10,
-      maxTemp: 24,
-      rainSuitable: false,
-      weatherWeight: 'Light',
-    }, itemFormValues.image)
+    expect(wardrobeMocks.state.updateItem).toHaveBeenCalledWith(
+      item.id,
+      {
+        category: 'Top',
+        primaryColor: 'Red',
+        name: 'Red shirt',
+        styleTags: ['Casual'],
+        minTemp: 10,
+        maxTemp: 24,
+        rainSuitable: false,
+        weatherWeight: 'Light',
+      },
+      itemFormValues.image,
+    )
   })
 
   it('deletes an item through the wardrobe store', async () => {
@@ -310,9 +319,7 @@ describe('WardrobePage', () => {
 
     const markup = renderToStaticMarkup(renderPage())
 
-    expect(markup).toContain(
-      'You are offline. Showing locally saved items.',
-    )
+    expect(markup).toContain('Sin conexión. Mostrando prendas guardadas.')
     expect(markup).toContain('Rain jacket')
   })
 
@@ -336,7 +343,8 @@ describe('WardrobePage', () => {
       getElement(
         page,
         (element) =>
-          element.type === Button && element.props['aria-label'] === 'Add item',
+          element.type === Button &&
+          element.props['aria-label'] === 'Añadir prenda',
       ).props.onClick as () => void
     )()
     const formProps = getItemFormProps(renderPage())

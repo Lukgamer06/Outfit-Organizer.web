@@ -113,8 +113,8 @@ const calendarMocks = vi.hoisted(() => {
       state.viewDate = date
     }),
   }
-  const useCalendarStore = vi.fn(
-    (selector: (value: typeof state) => unknown) => selector(state),
+  const useCalendarStore = vi.fn((selector: (value: typeof state) => unknown) =>
+    selector(state),
   )
 
   return { state, useCalendarStore }
@@ -125,8 +125,8 @@ const outfitMocks = vi.hoisted(() => {
     outfits: [] as Outfit[],
     loadOutfits: vi.fn(async () => {}),
   }
-  const useOutfitStore = vi.fn(
-    (selector: (value: typeof state) => unknown) => selector(state),
+  const useOutfitStore = vi.fn((selector: (value: typeof state) => unknown) =>
+    selector(state),
   )
   return { state, useOutfitStore }
 })
@@ -174,7 +174,8 @@ const getElement = (
   predicate: (element: TestElement) => boolean,
 ): TestElement => {
   const element = findElements(node, predicate)[0]
-  if (!element) throw new Error('Expected calendar page element was not rendered.')
+  if (!element)
+    throw new Error('Expected calendar page element was not rendered.')
   return element
 }
 
@@ -227,8 +228,9 @@ describe('CalendarPage', () => {
     calendarMocks.state.itemsByOutfit = new Map()
     calendarMocks.state.viewDate = new Date(2026, 2, 1)
     calendarMocks.state.loadAssignments.mockReset().mockResolvedValue(undefined)
-    calendarMocks.state.assignOutfit.mockReset().mockImplementation(
-      async (date, outfitId) => {
+    calendarMocks.state.assignOutfit
+      .mockReset()
+      .mockImplementation(async (date, outfitId) => {
         calendarMocks.state.assignments = [
           ...calendarMocks.state.assignments.filter(
             (existing) => existing.date !== date,
@@ -239,16 +241,15 @@ describe('CalendarPage', () => {
             outfitId,
           },
         ]
-      },
-    )
-    calendarMocks.state.removeAssignment.mockReset().mockImplementation(
-      async (date) => {
+      })
+    calendarMocks.state.removeAssignment
+      .mockReset()
+      .mockImplementation(async (date) => {
         calendarMocks.state.assignments =
           calendarMocks.state.assignments.filter(
             (existing) => existing.date !== date,
           )
-      },
-    )
+      })
     calendarMocks.state.setMode.mockClear()
     calendarMocks.state.setViewDate.mockClear()
     outfitMocks.state.outfits = [outfit]
@@ -268,29 +269,26 @@ describe('CalendarPage', () => {
       findElements(loadedPage, (element) => element.type === CalendarMonth),
     ).toHaveLength(1)
     expect(
-      getElement(
-        loadedPage,
-        (element) => element.type === CalendarMonth,
-      ).props.assignments,
+      getElement(loadedPage, (element) => element.type === CalendarMonth).props
+        .assignments,
     ).toBe(calendarMocks.state.assignments)
-    expect(findElements(page, (element) => element.type === Modal)).toHaveLength(
-      1,
-    )
+    expect(
+      findElements(page, (element) => element.type === Modal),
+    ).toHaveLength(1)
   })
 
   it('toggles between monthly and weekly views using calendarStore', async () => {
     renderPage()
     await settlePromises()
     const monthPage = renderPage()
-    ;(findButton(monthPage, 'Week').props.onClick as () => void)()
+    ;(findButton(monthPage, 'Semana').props.onClick as () => void)()
     const weekPage = renderPage()
 
     expect(calendarMocks.state.setMode).toHaveBeenCalledWith('weekly')
     expect(
       findElements(weekPage, (element) => element.type === CalendarWeek),
     ).toHaveLength(1)
-
-    ;(findButton(weekPage, 'Month').props.onClick as () => void)()
+    ;(findButton(weekPage, 'Mes').props.onClick as () => void)()
     expect(calendarMocks.state.setMode).toHaveBeenLastCalledWith('monthly')
   })
 
@@ -310,14 +308,18 @@ describe('CalendarPage', () => {
     expect(modal.props.isOpen).toBe(true)
     expect(modal.props.title).toContain('March 12')
     const select = getElement(page, (element) => element.type === 'select')
-    ;(select.props.onChange as (event: {
-      currentTarget: { value: string }
-    }) => void)({ currentTarget: { value: outfit.id } })
+    ;(
+      select.props.onChange as (event: {
+        currentTarget: { value: string }
+      }) => void
+    )({ currentTarget: { value: outfit.id } })
     page = renderPage()
 
     const form = getElement(page, (element) => element.type === 'form')
     await (
-      form.props.onSubmit as (event: { preventDefault: () => void }) => Promise<void>
+      form.props.onSubmit as (event: {
+        preventDefault: () => void
+      }) => Promise<void>
     )({ preventDefault: vi.fn() })
 
     expect(calendarMocks.state.assignOutfit).toHaveBeenCalledWith(
@@ -325,7 +327,8 @@ describe('CalendarPage', () => {
       outfit.id,
     )
     expect(
-      getElement(renderPage(), (element) => element.type === Modal).props.isOpen,
+      getElement(renderPage(), (element) => element.type === Modal).props
+        .isOpen,
     ).toBe(false)
   })
 
@@ -352,17 +355,18 @@ describe('CalendarPage', () => {
       '2026-03-12',
     )
     expect(
-      getElement(renderPage(), (element) => element.type === Modal).props.isOpen,
+      getElement(renderPage(), (element) => element.type === Modal).props
+        .isOpen,
     ).toBe(false)
   })
 
   it('navigates periods and returns the selected mode to today', () => {
     const page = renderPage()
-    ;(findButton(page, 'Previous month').props.onClick as () => void)()
+    ;(findButton(page, 'Anterior').props.onClick as () => void)()
     expect(calendarMocks.state.setViewDate).toHaveBeenCalledWith(
       new Date(2026, 1, 1),
     )
-    ;(findButton(page, 'Today').props.onClick as () => void)()
+    ;(findButton(page, 'Hoy').props.onClick as () => void)()
     expect(calendarMocks.state.setViewDate).toHaveBeenLastCalledWith(
       expect.any(Date),
     )

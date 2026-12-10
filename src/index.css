@@ -52,6 +52,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   min-height: 100dvh;
+  background: #faf9f5;
 }
 
 button,

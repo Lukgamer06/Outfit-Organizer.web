@@ -25,8 +25,8 @@ export const ProtectedLayout = () => {
 
   const destinations = [
     {
-      label: 'Wardrobe',
-      shortLabel: 'Wardrobe',
+      label: 'Armario',
+      shortLabel: 'Armario',
       to: '/wardrobe',
       icon: 'wardrobe',
     },
@@ -37,20 +37,20 @@ export const ProtectedLayout = () => {
       icon: 'outfits',
     },
     {
-      label: 'Generator',
-      shortLabel: 'Generate',
+      label: 'Generador',
+      shortLabel: 'Generador',
       to: '/generator',
       icon: 'generator',
     },
     {
-      label: 'Calendar',
-      shortLabel: 'Calendar',
+      label: 'Calendario',
+      shortLabel: 'Calendario',
       to: '/calendar',
       icon: 'calendar',
     },
     {
-      label: 'Settings',
-      shortLabel: 'Settings',
+      label: 'Ajustes',
+      shortLabel: 'Ajustes',
       to: '/settings',
       icon: 'settings',
     },

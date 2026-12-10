@@ -7,9 +7,9 @@ import './AuthPage.css'
 type AuthMode = 'register' | 'login' | 'reset'
 
 const authModes: Array<{ id: AuthMode; label: string }> = [
-  { id: 'register', label: 'Register' },
-  { id: 'login', label: 'Login' },
-  { id: 'reset', label: 'Password Reset' },
+  { id: 'register', label: 'Crear cuenta' },
+  { id: 'login', label: 'Iniciar sesión' },
+  { id: 'reset', label: 'Recuperar' },
 ]
 
 const registrationValidationMessage =
@@ -59,21 +59,29 @@ export const AuthPage = () => {
 
   const title =
     mode === 'register'
-      ? 'Create your account'
+      ? 'Crear cuenta'
       : mode === 'login'
-        ? 'Welcome back'
-        : 'Reset your password'
+        ? 'Digital Wardrobe'
+        : 'Recuperar cuenta'
 
   const submitLabel =
     mode === 'register'
-      ? 'Create account'
+      ? 'Crear cuenta'
       : mode === 'login'
-        ? 'Sign in'
-        : 'Send reset link'
+        ? 'Iniciar sesión'
+        : 'Enviar enlace'
 
   return (
     <main className="auth-page">
+      <div className="auth-page__brand" aria-hidden="true">
+        W
+      </div>
       <h1>{title}</h1>
+      {mode === 'login' && (
+        <p className="auth-page__intro">
+          Organiza tu ropa, crea outfits y planifica tu semana según el clima.
+        </p>
+      )}
       <div aria-label="Account access" className="auth-tabs" role="tablist">
         {authModes.map(({ id, label }) => (
           <Button
@@ -99,7 +107,7 @@ export const AuthPage = () => {
           <Input
             autoComplete="email"
             id="auth-email"
-            label="Email"
+            label="Correo"
             name="email"
             disabled={isLoading}
             onChange={(event) => {
@@ -116,7 +124,7 @@ export const AuthPage = () => {
                 mode === 'register' ? 'new-password' : 'current-password'
               }
               id="auth-password"
-              label="Password"
+              label="Contraseña"
               minLength={mode === 'register' ? 8 : undefined}
               name="password"
               disabled={isLoading}

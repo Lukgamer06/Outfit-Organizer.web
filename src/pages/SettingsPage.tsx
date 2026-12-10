@@ -10,7 +10,7 @@ export const SettingsPage = () => {
   return (
     <main className="settings-page">
       <header className="settings-page__header">
-        <h1>Settings</h1>
+        <h1>Ajustes</h1>
       </header>
 
       <section className="settings-page__section">

@@ -1,5 +1,4 @@
 import { BoardThumbnail } from '@/components/board/BoardThumbnail'
-import { Button } from '@/components/common'
 import { useOutfitStore } from '@/stores/outfitStore'
 import type { Item, Outfit } from '@/types'
 
@@ -11,7 +10,6 @@ export interface OutfitCardProps {
 
 export const OutfitCard = ({ outfit, items, onSelect }: OutfitCardProps) => {
   const toggleFavorite = useOutfitStore((s) => s.toggleFavorite)
-  const deleteOutfit = useOutfitStore((s) => s.deleteOutfit)
 
   return (
     <article className="outfit-card">
@@ -39,12 +37,6 @@ export const OutfitCard = ({ outfit, items, onSelect }: OutfitCardProps) => {
           >
             {outfit.isFavorite ? '★' : '☆'}
           </button>
-          <Button
-            aria-label={`Delete outfit ${outfit.name}`}
-            onClick={() => void deleteOutfit(outfit.id)}
-          >
-            Delete
-          </Button>
         </div>
       </div>
     </article>

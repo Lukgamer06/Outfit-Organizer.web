@@ -70,7 +70,7 @@ export const GeneratorPage = () => {
   return (
     <main className="generator-page">
       <header className="generator-page__header">
-        <h1>Outfit Generator</h1>
+        <h1>Generador</h1>
       </header>
 
       <section aria-label="Preferences" className="generator-page__preferences">
@@ -109,10 +109,11 @@ export const GeneratorPage = () => {
       )}
 
       {!isGenerating && topSuggestion && (
-        <section aria-label="Current suggestion" className="generator-page__suggestion">
-          <h2 className="generator-page__section-heading">
-            Suggested Outfit
-          </h2>
+        <section
+          aria-label="Current suggestion"
+          className="generator-page__suggestion"
+        >
+          <h2 className="generator-page__section-heading">Suggested Outfit</h2>
           <SuggestionCard
             items={topSuggestionItems}
             key={topSuggestion.id}

@@ -115,7 +115,7 @@ export const CalendarPage = () => {
           month: 'long',
           year: 'numeric',
         })
-      : `Week of ${new Date(
+      : `Semana del ${new Date(
           viewDate.getFullYear(),
           viewDate.getMonth(),
           viewDate.getDate() - viewDate.getDay(),
@@ -128,7 +128,7 @@ export const CalendarPage = () => {
   return (
     <main className="calendar-page">
       <header className="calendar-page__header">
-        <h1>Calendar</h1>
+        <h1>Calendario</h1>
       </header>
       {pageError && (
         <p className="calendar-page__error" role="alert">
@@ -141,28 +141,22 @@ export const CalendarPage = () => {
             aria-pressed={mode === 'monthly'}
             onClick={() => handleModeChange('monthly')}
           >
-            Month
+            Mes
           </Button>
           <Button
             aria-pressed={mode === 'weekly'}
             onClick={() => handleModeChange('weekly')}
           >
-            Week
+            Semana
           </Button>
         </div>
         <div className="calendar-page__navigation">
-          <Button
-            aria-label={`Previous ${mode === 'monthly' ? 'month' : 'week'}`}
-            onClick={() => shiftViewDate(-1)}
-          >
-            Previous
+          <Button aria-label="Anterior" onClick={() => shiftViewDate(-1)}>
+            Anterior
           </Button>
-          <Button onClick={() => setViewDate(new Date())}>Today</Button>
-          <Button
-            aria-label={`Next ${mode === 'monthly' ? 'month' : 'week'}`}
-            onClick={() => shiftViewDate(1)}
-          >
-            Next
+          <Button onClick={() => setViewDate(new Date())}>Hoy</Button>
+          <Button aria-label="Siguiente" onClick={() => shiftViewDate(1)}>
+            Siguiente
           </Button>
         </div>
         <h2 aria-live="polite" className="calendar-page__period">
@@ -203,7 +197,10 @@ export const CalendarPage = () => {
             : 'Select an outfit'
         }
       >
-        <form className="calendar-picker" onSubmit={(event) => void handleAssign(event)}>
+        <form
+          className="calendar-picker"
+          onSubmit={(event) => void handleAssign(event)}
+        >
           <label htmlFor="calendar-outfit-picker">Outfit</label>
           <select
             id="calendar-outfit-picker"

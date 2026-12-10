@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Button, Modal, Spinner } from '@/components/common'
-import {
-  FilterBar,
-  ItemForm,
-  ItemGrid,
-  SortBar,
-} from '@/components/wardrobe'
+import { FilterBar, ItemForm, ItemGrid, SortBar } from '@/components/wardrobe'
 import type { ItemFormValues } from '@/components/wardrobe'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 import { useWardrobeStore } from '@/stores/wardrobeStore'
@@ -80,11 +75,21 @@ export const WardrobePage = () => {
   return (
     <main className="wardrobe-page">
       <header className="wardrobe-page__header">
-        <h1>Wardrobe</h1>
+        <div>
+          <h1>Armario</h1>
+          <p className="wardrobe-page__subtitle">
+            {items.length} prendas
+            {items.length > 0 ? ' · ' : ''}
+            <span>
+              {items.filter((item) => item.syncStatus === 'pending').length}{' '}
+              pendientes
+            </span>
+          </p>
+        </div>
       </header>
       {!isOnline && (
         <p className="wardrobe-page__offline" role="status">
-          You are offline. Showing locally saved items.
+          Sin conexión. Mostrando prendas guardadas.
         </p>
       )}
       {pageError && (
@@ -96,32 +101,28 @@ export const WardrobePage = () => {
         <FilterBar />
         <SortBar />
       </div>
-      {!hydrated && !pageError && (
-        <Spinner label="Loading wardrobe" />
-      )}
+      {!hydrated && !pageError && <Spinner label="Loading wardrobe" />}
       {hydrated && items.length === 0 && (
         <p className="wardrobe-page__empty">
-          No items yet. Add an item to start your wardrobe.
+          No hay prendas todavía. Añade una prenda para empezar.
         </p>
       )}
-      {hydrated &&
-        items.length > 0 &&
-        filteredSortedItems.length === 0 && (
-          <p className="wardrobe-page__empty">
-            No items match the selected filters.
-          </p>
-        )}
+      {hydrated && items.length > 0 && filteredSortedItems.length === 0 && (
+        <p className="wardrobe-page__empty">
+          Ninguna prenda coincide con los filtros seleccionados.
+        </p>
+      )}
       <ItemGrid
         items={filteredSortedItems}
         onDelete={handleDelete}
         onSelect={openEditForm}
       />
       <Button
-        aria-label="Add item"
+        aria-label="Añadir prenda"
         className="wardrobe-page__add-button"
         onClick={openAddForm}
       >
-        Add item
+        +
       </Button>
       <Modal
         isOpen={isFormOpen}

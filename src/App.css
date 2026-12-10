@@ -1,6 +1,10 @@
 .app-shell {
+  background: var(--bg);
+  margin: 0 auto;
+  max-width: 390px;
   min-height: 100vh;
   min-height: 100dvh;
+  position: relative;
 }
 
 .app-content {
@@ -21,12 +25,14 @@
   display: grid;
   height: calc(83px + env(safe-area-inset-bottom, 0px));
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  left: 0;
+  left: 50%;
   padding: 8px max(6px, env(safe-area-inset-right, 0px))
     calc(8px + env(safe-area-inset-bottom, 0px))
     max(6px, env(safe-area-inset-left, 0px));
   position: fixed;
-  right: 0;
+  right: auto;
+  transform: translateX(-50%);
+  width: 390px;
   z-index: 30;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -88,21 +94,12 @@
 
 @media (min-width: 48rem) {
   .app-shell {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    display: block;
   }
 
   .app-sidebar {
-    background: var(--surface);
-    border-right: 1px solid var(--border);
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    height: 100dvh;
-    padding: 1.25rem 1rem;
-    position: sticky;
-    top: 0;
+    display: none;
   }
 
   .app-brand {

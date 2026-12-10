@@ -9,7 +9,7 @@ export interface CalendarMonthProps {
   itemsByOutfit?: ReadonlyMap<string, Item[]>
 }
 
-const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D']
 
 export const CalendarMonth = ({
   viewDate,
@@ -35,7 +35,11 @@ export const CalendarMonth = ({
       })}
       className="calendar-month"
     >
-      <div aria-label="Calendar month grid" className="calendar-grid" role="grid">
+      <div
+        aria-label="Calendar month grid"
+        className="calendar-grid"
+        role="grid"
+      >
         <div className="calendar-grid__weekdays" role="row">
           {weekdays.map((weekday) => (
             <span key={weekday} role="columnheader">

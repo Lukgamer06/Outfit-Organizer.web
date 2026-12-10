@@ -1,20 +1,44 @@
 .auth-page {
-  background: transparent;
+  background: #f2f2f7;
   border: 0;
-  border-radius: 16px;
+  border-radius: 0;
   box-sizing: border-box;
   color: var(--text);
-  margin: clamp(2rem, 8vh, 6rem) auto;
-  max-width: 28rem;
-  padding: clamp(1.25rem, 5vw, 2rem);
+  margin: 0 auto;
+  max-width: 390px;
+  min-height: 100svh;
+  padding: 96px 24px 32px;
   text-align: left;
   width: calc(100% - 2rem);
 }
 
 .auth-page h1 {
-  font-size: clamp(1.75rem, 5vw, 2.25rem);
-  margin: 0 0 1.5rem;
-  text-align: center;
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 28px 0 0;
+  text-align: left;
+}
+
+.auth-page__brand {
+  align-items: center;
+  background: #3f51d9;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(63, 81, 217, 0.28);
+  color: #fff;
+  display: flex;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  height: 64px;
+  justify-content: center;
+  width: 64px;
+}
+
+.auth-page__intro {
+  color: #636366;
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 10px 0 0;
+  max-width: 320px;
 }
 
 .auth-tabs {

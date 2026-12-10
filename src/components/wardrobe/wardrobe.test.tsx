@@ -86,27 +86,18 @@ describe('wardrobe components', () => {
 
     expect(markup).toContain(`src="${item.imageUrl}"`)
     expect(markup).toContain('alt="Rain jacket"')
-    expect(markup).toContain('Outerwear')
+    expect(markup).toContain('Abrigo')
     expect(markup).toContain('Rain jacket')
     expect(markup).toContain('aria-label="Edit Rain jacket"')
-    expect(markup).toContain('aria-label="Delete Rain jacket"')
 
     const editButton = findElements(
       card,
       (element) => element.props['aria-label'] === 'Edit Rain jacket',
     )[0]
-    const deleteButton = findElements(
-      card,
-      (element) => element.props['aria-label'] === 'Delete Rain jacket',
-    )[0]
-
     const selectItem = editButton.props.onClick as () => void
-    const deleteItem = deleteButton.props.onClick as () => void
     selectItem()
-    deleteItem()
 
     expect(onSelect).toHaveBeenCalledWith(item)
-    expect(onDelete).toHaveBeenCalledWith(item)
   })
 
   it('renders each item in the responsive wardrobe grid', () => {
