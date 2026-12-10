@@ -5,6 +5,7 @@ import type { ItemFormValues } from '@/components/wardrobe'
 import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 import { useWardrobeStore } from '@/stores/wardrobeStore'
 import type { Item } from '@/types'
+import type { ItemCategory } from '@/types'
 import './WardrobePage.css'
 
 const errorMessage = (reason: unknown): string =>
@@ -20,10 +21,19 @@ export const WardrobePage = () => {
   const addItem = useWardrobeStore((state) => state.addItem)
   const updateItem = useWardrobeStore((state) => state.updateItem)
   const deleteItem = useWardrobeStore((state) => state.deleteItem)
+  const filters = useWardrobeStore((state) => state.filters)
+  const setFilters = useWardrobeStore((state) => state.setFilters)
   const isOnline = useOnlineStatus()
   const [isFormOpen, setFormOpen] = useState(false)
   const [selectedItem, setSelectedItem] = useState<Item | undefined>()
   const [pageError, setPageError] = useState<string | null>(null)
+  const categories: Array<{ value: ItemCategory | ''; label: string }> = [
+    { value: '', label: 'Todo' },
+    { value: 'Top', label: 'Tops' },
+    { value: 'Bottom', label: 'Bottoms' },
+    { value: 'Dress', label: 'Vestidos' },
+    { value: 'Footwear', label: 'Calzado' },
+  ]
 
   useEffect(() => {
     let isMounted = true
@@ -79,11 +89,9 @@ export const WardrobePage = () => {
           <h1>Armario</h1>
           <p className="wardrobe-page__subtitle">
             {items.length} prendas
-            {items.length > 0 ? ' · ' : ''}
-            <span>
-              {items.filter((item) => item.syncStatus === 'pending').length}{' '}
-              pendientes
-            </span>
+            {items.length > 0
+              ? ` · ${items.filter((item) => item.syncStatus === 'pending').length} por sincronizar`
+              : ''}
           </p>
         </div>
       </header>
@@ -97,9 +105,45 @@ export const WardrobePage = () => {
           {pageError}
         </p>
       )}
+      <nav aria-label="Categorías" className="wardrobe-page__categories">
+        {categories.map((category) => {
+          const selected =
+            category.value === ''
+              ? filters.categories.length === 0
+              : filters.categories.includes(category.value)
+          return (
+            <button
+              aria-pressed={selected}
+              className="wardrobe-page__category"
+              key={category.label}
+              onClick={() =>
+                setFilters({
+                  categories:
+                    category.value === '' ? [] : [category.value as ItemCategory],
+                })
+              }
+              type="button"
+            >
+              {category.label}
+            </button>
+          )
+        })}
+      </nav>
       <div className="wardrobe-page__controls">
-        <FilterBar />
-        <SortBar />
+        <div className="wardrobe-page__filter-panel">
+          <FilterBar />
+        </div>
+        <button
+          className="wardrobe-page__filter-button"
+          onClick={() => setFilters({ categories: filters.categories })}
+          type="button"
+        >
+          <span aria-hidden="true">≡</span> Filtros
+          <span className="wardrobe-page__filter-count">
+            {filters.categories.length + filters.colors.length + filters.styleTags.length + filters.weatherWeights.length}
+          </span>
+        </button>
+        <div className="wardrobe-page__sort"><SortBar /></div>
       </div>
       {!hydrated && !pageError && <Spinner label="Loading wardrobe" />}
       {hydrated && items.length === 0 && (

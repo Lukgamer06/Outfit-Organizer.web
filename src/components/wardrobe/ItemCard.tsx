@@ -1,5 +1,5 @@
-import { Badge } from '@/components/common'
 import type { Item } from '@/types'
+import { Badge } from '@/components/common'
 
 export interface ItemCardProps {
   item: Item
@@ -16,6 +16,20 @@ export const ItemCard = ({ item, onSelect }: ItemCardProps) => {
     Footwear: 'Calzado',
     Accessory: 'Accesorio',
     Outerwear: 'Abrigo',
+  }
+  const colorNames: Partial<Record<Item['primaryColor'], string>> = {
+    Black: 'Negro',
+    White: 'Blanco',
+    Gray: 'Gris',
+    Blue: 'Azul',
+    Red: 'Rojo',
+    Green: 'Verde',
+    Brown: 'Marrón',
+    Beige: 'Beige',
+    Pink: 'Rosa',
+    Purple: 'Morado',
+    Yellow: 'Amarillo',
+    Orange: 'Naranja',
   }
 
   return (
@@ -44,6 +58,9 @@ export const ItemCard = ({ item, onSelect }: ItemCardProps) => {
           {item.name && (
             <span className="wardrobe-item-card__name">{item.name}</span>
           )}
+          <span className="wardrobe-item-card__meta">
+            {colorNames[item.primaryColor]} · {item.minTemp}–{item.maxTemp}°
+          </span>
         </span>
       </button>
     </article>

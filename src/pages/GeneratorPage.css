@@ -1,19 +1,25 @@
 .generator-page {
   margin: 0 auto;
   max-width: 390px;
-  padding: 56px 20px 110px;
+  padding: 44px 20px 110px;
   text-align: left;
 }
 
 .generator-page__header {
-  margin-bottom: 1.25rem;
+  margin-bottom: 18px;
 }
 
 .generator-page__header h1 {
   color: var(--text-h);
-  font-size: 34px;
+  font-family: var(--sans);
+  font-size: 38px;
   letter-spacing: -0.02em;
   margin: 0;
+}
+
+.generator-page__header p {
+  color: #666;
+  margin: 4px 0 0;
 }
 
 .generator-page__section-heading {
@@ -23,11 +29,7 @@
 }
 
 .generator-page__preferences {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  margin-bottom: 1.25rem;
-  padding: 1rem;
+  display: none;
 }
 
 .generator-page__generate {
@@ -74,6 +76,90 @@
   font-size: 0.875rem;
   margin: 0.75rem 0 0;
   text-align: center;
+}
+
+.weather-banner--data {
+  background: var(--brand);
+  border-radius: 20px;
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 18px;
+  min-height: 150px;
+  padding: 18px 22px;
+}
+
+.weather-banner__location {
+  grid-column: 1 / -1;
+  font-size: 15px;
+}
+
+.weather-banner__temps {
+  align-self: end;
+  font-size: 18px;
+  grid-column: 1;
+}
+
+.weather-banner__rain {
+  align-self: end;
+  grid-column: 2;
+}
+
+.suggestion-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.suggestion-card__board {
+  background: #f6f6f8;
+  border-radius: 14px;
+  height: 132px;
+  overflow: hidden;
+}
+
+.suggestion-card__board canvas {
+  height: 132px !important;
+  width: 100% !important;
+}
+
+.suggestion-card__name {
+  color: #111;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 12px 4px;
+}
+
+.suggestion-card__actions {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 52px 1fr 1.35fr;
+}
+
+.suggestion-card__reject,
+.suggestion-card__accept,
+.suggestion-card__assign {
+  min-height: 50px;
+  border-radius: 14px;
+}
+
+.suggestion-card__reject {
+  background: #fff2f2;
+  border: 0;
+  color: #ef4444;
+  font-size: 18px;
+}
+
+.suggestion-card__accept {
+  background: #fff;
+  border: 0;
+  color: var(--brand);
+}
+
+.suggestion-card__assign {
+  background: var(--brand);
+  border: 0;
 }
 
 @media (max-width: 36rem) {

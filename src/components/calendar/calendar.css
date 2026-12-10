@@ -2,7 +2,7 @@
   display: grid;
   gap: 0.35rem;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  overflow-x: auto;
+  overflow: visible;
 }
 
 .calendar-grid__weekdays,
@@ -33,12 +33,30 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  min-height: 5rem;
+  background: transparent;
+  border: 0;
+  min-height: 44px;
   overflow: hidden;
 }
 
 .calendar-cell--today {
-  border: 2px solid var(--accent);
+  border: 0;
+}
+
+.calendar-cell--today .calendar-cell__select {
+  align-items: center;
+  background: var(--brand);
+  border-radius: 50%;
+  color: #fff;
+  justify-content: center;
+  margin: 0 auto;
+  max-height: 44px;
+  max-width: 44px;
+  padding: 0;
+}
+
+.calendar-cell--today .calendar-cell__date {
+  color: #fff;
 }
 
 .calendar-cell__select {

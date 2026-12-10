@@ -19,6 +19,7 @@ export const AuthPage = () => {
   const [mode, setMode] = useState<AuthMode>('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [repeatPassword, setRepeatPassword] = useState('')
   const [validationError, setValidationError] = useState<string | null>(null)
   const { isLoading, error, statusMessage, signUp, signIn, resetPassword } =
     useAuthStore()
@@ -32,6 +33,7 @@ export const AuthPage = () => {
     setMode(nextMode)
     setEmail('')
     setPassword('')
+    setRepeatPassword('')
     clearMessages()
   }
 
@@ -44,7 +46,6 @@ export const AuthPage = () => {
         setValidationError(registrationValidationMessage)
         return
       }
-
       await signUp(email, password)
       return
     }
@@ -82,21 +83,32 @@ export const AuthPage = () => {
           Organiza tu ropa, crea outfits y planifica tu semana según el clima.
         </p>
       )}
-      <div aria-label="Account access" className="auth-tabs" role="tablist">
-        {authModes.map(({ id, label }) => (
-          <Button
-            aria-controls="auth-panel"
-            aria-selected={mode === id}
-            id={`auth-tab-${id}`}
-            key={id}
-            onClick={() => changeMode(id)}
-            role="tab"
-            type="button"
-          >
-            {label}
-          </Button>
-        ))}
-      </div>
+      {mode !== 'reset' && (
+        <div aria-label="Account access" className="auth-tabs" role="tablist">
+          {authModes.map(({ id, label }) => (
+              <Button
+                aria-controls="auth-panel"
+                aria-selected={mode === id}
+                id={`auth-tab-${id}`}
+                key={id}
+                onClick={() => changeMode(id)}
+                role="tab"
+                type="button"
+              >
+                {label}
+              </Button>
+            ))}
+        </div>
+      )}
+      {mode === 'reset' && (
+        <Button
+          className="auth-page__back"
+          onClick={() => changeMode('login')}
+          type="button"
+        >
+          ‹ Iniciar sesión
+        </Button>
+      )}
       <section
         aria-labelledby={`auth-tab-${mode}`}
         className="auth-panel"
@@ -137,6 +149,27 @@ export const AuthPage = () => {
               value={password}
             />
           )}
+          {mode === 'register' && (
+            <Input
+              autoComplete="new-password"
+              id="auth-repeat-password"
+              label="Repetir"
+              name="repeatPassword"
+              disabled={isLoading}
+              onChange={(event) => {
+                setRepeatPassword(event.currentTarget.value)
+                clearMessages()
+              }}
+              required
+              type="password"
+              value={repeatPassword}
+            />
+          )}
+          {mode === 'register' && (
+            <p className="auth-page__privacy-copy">
+              Usaremos tu correo para iniciar sesión y recuperar tu cuenta.
+            </p>
+          )}
           {validationError && <p role="alert">{validationError}</p>}
           {error && <p role="alert">{error}</p>}
           {statusMessage && <p role="status">{statusMessage}</p>}
@@ -145,6 +178,36 @@ export const AuthPage = () => {
           </Button>
         </form>
       </section>
+      {mode === 'login' && (
+        <button
+          className="auth-page__forgot"
+          onClick={() => changeMode('reset')}
+          type="button"
+        >
+          ¿Olvidaste tu contraseña?
+        </button>
+      )}
+      {mode === 'login' && (
+        <aside className="auth-page__offline">
+          <span aria-hidden="true">☁</span>
+          <p> Tus datos se guardan primero en tu dispositivo y se sincronizan cuando hay conexión.</p>
+        </aside>
+      )}
+      {mode === 'register' && (
+        <aside className="auth-page__private">
+          <span aria-hidden="true">♙</span>
+          <p>Cada persona solo ve su propio armario. Tus prendas y outfits son privados.</p>
+        </aside>
+      )}
+      {mode === 'reset' && (
+        <button
+          className="auth-page__create"
+          onClick={() => changeMode('register')}
+          type="button"
+        >
+          ¿No tienes cuenta? Créala
+        </button>
+      )}
     </main>
   )
 }

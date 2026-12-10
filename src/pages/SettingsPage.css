@@ -1,17 +1,18 @@
 .settings-page {
   margin: 0 auto;
   max-width: 390px;
-  padding: 56px 20px 110px;
+  padding: 44px 20px 110px;
   text-align: left;
 }
 
 .settings-page__header {
-  margin-bottom: 1.25rem;
+  margin-bottom: 18px;
 }
 
 .settings-page__header h1 {
   color: var(--text-h);
-  font-size: 34px;
+  font-family: var(--sans);
+  font-size: 38px;
   letter-spacing: -0.02em;
   margin: 0;
 }
@@ -78,6 +79,142 @@
 
 .preferences-form__success {
   color: var(--text-h);
+}
+
+.settings-page__account {
+  align-items: center;
+  background: #fff;
+  border-radius: 16px;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  min-height: 96px;
+  padding: 14px;
+}
+
+.settings-page__avatar {
+  align-items: center;
+  background: #eceeff;
+  border-radius: 50%;
+  color: var(--brand);
+  display: flex;
+  font-size: 22px;
+  font-weight: 800;
+  height: 54px;
+  justify-content: center;
+  width: 54px;
+}
+
+.settings-page__account h2,
+.settings-page__sync h2 {
+  color: #111;
+  font-family: var(--sans);
+  font-size: 18px;
+  margin: 0;
+}
+
+.settings-page__account p {
+  color: #666;
+  margin: 2px 0 0;
+}
+
+.settings-page__sync {
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  padding-top: 14px;
+}
+
+.settings-page__sync h2 {
+  padding: 0 14px 10px;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: #666;
+}
+
+.settings-page__sync-status {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  padding: 8px 14px;
+}
+
+.settings-page__sync-status span {
+  color: #f59e0b;
+  font-size: 24px;
+}
+
+.settings-page__sync-status strong {
+  color: #111;
+  font-size: 16px;
+}
+
+.settings-page__sync-status p {
+  color: #666;
+  margin: 2px 0;
+  font-size: 13px;
+}
+
+.settings-page__sync > button {
+  appearance: none;
+  background: #fff;
+  border: 0;
+  border-top: 1px solid var(--border);
+  color: var(--brand);
+  font: 700 16px var(--sans);
+  min-height: 52px;
+  width: 100%;
+}
+
+.settings-page__preferences {
+  margin-bottom: 18px;
+}
+
+.settings-page__preferences > h2 {
+  color: #666;
+  font-family: var(--sans);
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.preferences-form__group {
+  background: #fff;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.preferences-form__options {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+}
+
+.preferences-form__option {
+  align-items: center;
+  background: #ececf2;
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  position: relative;
+}
+
+.preferences-form__option input {
+  opacity: 0;
+  position: absolute;
+}
+
+.preferences-form__option:has(input:checked) {
+  background: var(--brand);
+  color: #fff;
+}
+
+.preferences-form .ui-button {
+  min-height: 52px;
+  width: 100%;
 }
 
 @media (prefers-color-scheme: dark) {

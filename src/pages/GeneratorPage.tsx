@@ -89,6 +89,7 @@ export const GeneratorPage = () => {
     <main className="generator-page">
       <header className="generator-page__header">
         <h1>Generador</h1>
+        <p>Sugerencias según el clima de hoy</p>
       </header>
 
       <section aria-label="Preferences" className="generator-page__preferences">

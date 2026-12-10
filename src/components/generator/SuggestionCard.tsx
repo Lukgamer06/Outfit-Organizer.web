@@ -29,10 +29,10 @@ export const SuggestionCard = ({
   const [isSubmitting, setSubmitting] = useState(false)
   const [acceptError, setAcceptError] = useState<string | null>(null)
 
-  const openModal = () => {
+  const openModal = (tab: AcceptTab = 'save') => {
     setSaveName('')
-    setAssignDate('')
-    setActiveTab('save')
+    setAssignDate(tab === 'assign' ? new Date().toISOString().slice(0, 10) : '')
+    setActiveTab(tab)
     setAcceptError(null)
     setModalOpen(true)
   }
@@ -78,15 +78,21 @@ export const SuggestionCard = ({
       <div className="suggestion-card__actions">
         <Button
           className="suggestion-card__accept"
-          onClick={openModal}
+          onClick={() => openModal('save')}
         >
-          Accept
+          Guardar
         </Button>
         <Button
           className="suggestion-card__reject"
           onClick={() => onReject(outfit.id)}
         >
-          Reject
+          <span aria-hidden="true">↩</span>
+        </Button>
+        <Button
+          className="suggestion-card__assign"
+          onClick={() => openModal('assign')}
+        >
+          Asignar a hoy
         </Button>
       </div>
 

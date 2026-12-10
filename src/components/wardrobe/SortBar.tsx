@@ -19,7 +19,7 @@ export const SortBar = () => {
 
   return (
     <label className="wardrobe-sort-bar">
-      Sort by
+      Ordenar
       <select
         onChange={(event) =>
           setSortKey(parseSortKey(event.currentTarget.value))

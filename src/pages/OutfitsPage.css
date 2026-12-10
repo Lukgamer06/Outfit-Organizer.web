@@ -1,19 +1,49 @@
 .outfits-page {
   margin: 0 auto;
   max-width: 390px;
-  padding: 56px 20px 110px;
+  padding: 44px 20px 110px;
   text-align: left;
 }
 
 .outfits-page__header {
-  margin-bottom: 1.25rem;
+  margin-bottom: 18px;
 }
 
 .outfits-page__header h1 {
   color: var(--text-h);
-  font-size: 34px;
+  font-family: var(--sans);
+  font-size: 38px;
   letter-spacing: -0.02em;
   margin: 0;
+}
+
+.outfits-page__header p {
+  color: #666;
+  margin: 2px 0 0;
+}
+
+.outfits-page__tabs {
+  background: #ececf2;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 16px;
+  padding: 4px;
+}
+
+.outfits-page__tabs button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  color: #111;
+  font: 700 15px var(--sans);
+  min-height: 44px;
+}
+
+.outfits-page__tabs button[aria-selected='true'] {
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(17,17,17,.06);
 }
 
 .outfits-page__empty {
@@ -30,7 +60,8 @@
 
 .outfits-page__add-button {
   border-radius: 999px;
-  bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  bottom: auto;
+  top: 36px;
   background: var(--brand-soft) !important;
   border: 0 !important;
   border-radius: 22px !important;

@@ -2,7 +2,8 @@
 .outfit-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border: 0;
+  border-radius: 16px;
   display: grid;
   gap: 0.65rem;
   overflow: hidden;
@@ -37,8 +38,17 @@
 .outfit-card__name {
   color: var(--text-h);
   flex: 1 1 0;
-  font-weight: 600;
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
   overflow-wrap: anywhere;
+}
+
+.outfit-card__count {
+  color: #666;
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
 }
 
 .outfit-card__actions {
@@ -52,6 +62,7 @@
   background: transparent;
   border: 0;
   cursor: pointer;
+  color: #ef4444;
   font-size: 1.25rem;
   line-height: 1;
   padding: 0.2rem;

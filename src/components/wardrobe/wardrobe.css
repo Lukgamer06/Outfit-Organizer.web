@@ -76,12 +76,13 @@
 .wardrobe-item-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border: 0;
+  border-radius: 16px;
   display: grid;
   gap: 0.65rem;
   overflow: hidden;
   padding: 0.5rem;
-  box-shadow: 0 8px 24px rgba(78, 67, 54, 0.06);
+  box-shadow: 0 8px 24px rgba(78, 67, 54, 0.04);
 }
 
 .wardrobe-item-card__select {
@@ -99,8 +100,8 @@
 .wardrobe-item-card__image {
   aspect-ratio: auto;
   height: 148px;
-  background: var(--code-bg);
-  border-radius: 6px;
+  background: #fff;
+  border-radius: 12px;
   display: block;
   object-fit: cover;
   width: 100%;
@@ -111,12 +112,27 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  padding: 0.65rem 0.2rem 0.2rem;
+  display: block;
+  padding: 4px 4px 8px;
 }
 
 .wardrobe-item-card__name {
   color: var(--text-h);
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
   overflow-wrap: anywhere;
+}
+
+.wardrobe-item-card__meta {
+  color: #666;
+  display: block;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.wardrobe-item-card__details .ui-badge {
+  display: none;
 }
 
 .wardrobe-item-card__delete {
@@ -128,6 +144,38 @@
   display: grid;
   gap: 1rem;
   text-align: left;
+}
+
+.wardrobe-item-form__header {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin: -20px -20px 10px;
+  min-height: 64px;
+  padding: 0 20px;
+}
+
+.wardrobe-item-form__header button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--brand);
+  font: 700 15px var(--sans);
+  padding: 10px 0;
+}
+
+.wardrobe-item-form__header button:first-child {
+  justify-self: start;
+}
+
+.wardrobe-item-form__header button:last-child {
+  justify-self: end;
+}
+
+.wardrobe-item-form__header strong {
+  color: #111;
+  font-size: 17px;
 }
 
 .wardrobe-item-form select {
@@ -153,6 +201,64 @@
   padding: 0.75rem;
 }
 
+.wardrobe-style-tags {
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+}
+
+.wardrobe-style-tags legend {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+  padding: 0;
+  text-transform: uppercase;
+}
+
+.wardrobe-style-tags .wardrobe-choice {
+  background: #ececf2;
+  border-radius: 999px;
+  justify-content: center;
+  min-height: 44px;
+  position: relative;
+}
+
+.wardrobe-style-tags .wardrobe-choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.wardrobe-style-tags .wardrobe-choice:has(input:checked) {
+  background: var(--brand);
+  color: #fff;
+}
+
+.wardrobe-image-picker {
+  border: 2px dashed #d9dbe7;
+  border-radius: 18px;
+  min-height: 180px;
+  place-items: center;
+  text-align: center;
+}
+
+.wardrobe-image-picker legend {
+  display: none;
+}
+
+.wardrobe-image-picker__actions {
+  justify-content: center;
+  width: 100%;
+}
+
+.wardrobe-image-picker__actions .ui-button {
+  background: transparent;
+  border: 0;
+  color: #111;
+  flex-direction: column;
+  min-height: 120px;
+  width: 100%;
+}
+
 .wardrobe-image-picker legend,
 .wardrobe-style-tags legend {
   color: var(--text-h);
@@ -165,6 +271,21 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+}
+
+.wardrobe-item-form__actions {
+  justify-content: center;
+}
+
+.wardrobe-item-form__actions button {
+  background: transparent;
+  border: 0;
+  color: var(--brand);
+  width: 100%;
+}
+
+.wardrobe-item-form__actions button:nth-child(n+2) {
+  display: none;
 }
 
 .wardrobe-file-input {

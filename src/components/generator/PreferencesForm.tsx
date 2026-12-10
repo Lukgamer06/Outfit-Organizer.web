@@ -112,21 +112,21 @@ export const PreferencesForm = () => {
         </p>
       )}
       <CheckboxGroup
-        legend="Preferred colors"
+        legend="Colores preferidos"
         name="colors"
         onChange={(next) => { setColors(next); setSaved(false) }}
         options={allColors}
         selected={colors}
       />
       <CheckboxGroup
-        legend="Preferred style tags"
+        legend="Estilos preferidos"
         name="styleTags"
         onChange={(next) => { setStyleTags(next); setSaved(false) }}
         options={allStyleTags}
         selected={styleTags}
       />
       <Button disabled={isLoading} type="submit">
-        {isLoading ? 'Saving…' : 'Save preferences'}
+        {isLoading ? 'Guardando…' : 'Guardar preferencias'}
       </Button>
     </form>
   )

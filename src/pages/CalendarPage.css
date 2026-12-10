@@ -2,15 +2,63 @@
   margin: 0 auto;
   max-width: 390px;
   overflow-x: auto;
-  padding: 56px 20px 110px;
+  padding: 44px 20px 110px;
   text-align: left;
 }
 
 .calendar-page__header h1 {
   color: var(--text-h);
-  font-size: 34px;
+  font-family: var(--sans);
+  font-size: 38px;
   letter-spacing: -0.02em;
   margin: 0 0 1.25rem;
+}
+
+.calendar-page__modes {
+  background: #ececf2;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  padding: 4px;
+}
+
+.calendar-page__modes .ui-button {
+  background: transparent;
+  border: 0;
+  color: #111;
+  min-height: 44px;
+  box-shadow: none;
+}
+
+.calendar-page__modes [aria-pressed='true'] {
+  background: #fff;
+  border-radius: 9px;
+  outline: 0;
+  box-shadow: 0 3px 8px rgba(17,17,17,.06);
+}
+
+.calendar-page__navigation {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.calendar-page__navigation .ui-button {
+  background: transparent;
+  border: 0;
+  color: var(--brand);
+  min-height: 44px;
+}
+
+.calendar-page__navigation .ui-button:nth-child(2) {
+  color: #111;
+}
+
+.calendar-page__period {
+  font-family: var(--sans);
+  font-size: 24px;
+  text-align: left;
+  width: 100%;
 }
 
 .calendar-page__toolbar,
@@ -65,6 +113,54 @@
 
 .calendar-picker__actions {
   margin-top: 0.5rem;
+}
+
+.calendar-page__selected {
+  background: #fff;
+  border-radius: 16px;
+  margin-top: 14px;
+  padding: 14px;
+}
+
+.calendar-page__selected p {
+  color: #666;
+  margin: 0 0 4px;
+}
+
+.calendar-page__selected strong {
+  color: #111;
+  display: block;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.calendar-page__selected-board {
+  height: 100px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.calendar-page__selected-board canvas {
+  height: 100px !important;
+  width: 100% !important;
+}
+
+.calendar-page__selected-actions {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.calendar-page__selected-actions .ui-button {
+  background: #edf0ff;
+  border: 0;
+  color: var(--brand);
+  min-height: 48px;
+}
+
+.calendar-page__selected-actions .ui-button:last-child {
+  background: #fff1f1;
+  color: #ef4444;
 }
 
 @media (max-width: 36rem) {

@@ -22,7 +22,10 @@ export const OutfitCard = ({ outfit, items, onSelect }: OutfitCardProps) => {
         <BoardThumbnail items={items} />
       </button>
       <div className="outfit-card__footer">
-        <span className="outfit-card__name">{outfit.name}</span>
+        <div>
+          <span className="outfit-card__name">{outfit.name}</span>
+          <span className="outfit-card__count">{items.length} prendas</span>
+        </div>
         <div className="outfit-card__actions">
           <button
             aria-label={

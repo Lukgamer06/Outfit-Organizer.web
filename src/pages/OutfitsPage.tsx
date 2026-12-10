@@ -24,6 +24,7 @@ export const OutfitsPage = () => {
   const [loading, setLoading] = useState(true)
   const [pageError, setPageError] = useState<string | null>(null)
   const [isFormOpen, setFormOpen] = useState(false)
+  const [activeTab, setActiveTab] = useState<'all' | 'favorites'>('all')
 
   const navigate = useNavigate()
 
@@ -130,7 +131,26 @@ export const OutfitsPage = () => {
     <main className="outfits-page">
       <header className="outfits-page__header">
         <h1>Outfits</h1>
+        <p>{outfits.length} outfits</p>
       </header>
+      <nav aria-label="Outfit filters" className="outfits-page__tabs">
+        <button
+          aria-selected={activeTab === 'all'}
+          onClick={() => setActiveTab('all')}
+          role="tab"
+          type="button"
+        >
+          Todos
+        </button>
+        <button
+          aria-selected={activeTab === 'favorites'}
+          onClick={() => setActiveTab('favorites')}
+          role="tab"
+          type="button"
+        >
+          Favoritos
+        </button>
+      </nav>
 
       {pageError && (
         <p className="outfits-page__error" role="alert">
@@ -151,7 +171,11 @@ export const OutfitsPage = () => {
           allItems={items}
           onSelect={handleSelect}
           outfitItemsMap={outfitItemsMap}
-          outfits={outfits}
+          outfits={
+            activeTab === 'favorites'
+              ? outfits.filter((outfit) => outfit.isFavorite)
+              : outfits
+          }
         />
       )}
 

@@ -6,6 +6,7 @@ import { dateKey } from '@/components/calendar/calendarDate'
 import { useCalendarStore } from '@/stores/calendarStore'
 import { useOutfitStore } from '@/stores/outfitStore'
 import type { CalendarMode } from '@/stores/calendarStore'
+import { BoardThumbnail } from '@/components/board/BoardThumbnail'
 import './CalendarPage.css'
 
 const errorMessage = (reason: unknown): string =>
@@ -32,6 +33,12 @@ export const CalendarPage = () => {
   const selectedDateKey = selectedDate ? dateKey(selectedDate) : null
   const selectedAssignment = selectedDateKey
     ? assignments.find(({ date }) => date === selectedDateKey)
+    : undefined
+  const todayKey = dateKey(new Date())
+  const todayAssignment =
+    assignments.find(({ date }) => date === todayKey) ?? selectedAssignment
+  const todayOutfit = todayAssignment
+    ? outfits.find((outfit) => outfit.id === todayAssignment.outfitId)
     : undefined
 
   useEffect(() => {
@@ -111,7 +118,7 @@ export const CalendarPage = () => {
 
   const periodLabel =
     mode === 'monthly'
-      ? viewDate.toLocaleDateString('en-US', {
+      ? viewDate.toLocaleDateString('es-ES', {
           month: 'long',
           year: 'numeric',
         })
@@ -183,6 +190,42 @@ export const CalendarPage = () => {
             />
           )}
         </>
+      )}
+      {todayOutfit && (
+        <section className="calendar-page__selected">
+          <p>
+            {new Date().toLocaleDateString('es-ES', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+            })} · Hoy
+          </p>
+          <strong>{todayOutfit.name}</strong>
+          <div className="calendar-page__selected-board">
+            <BoardThumbnail
+              items={itemsByOutfit?.get(todayOutfit.id) ?? []}
+            />
+          </div>
+          <div className="calendar-page__selected-actions">
+            <Button
+              onClick={() => {
+                setSelectedDate(new Date())
+                setSelectedOutfitId(todayOutfit.id)
+                setPickerOpen(true)
+              }}
+            >
+              Reemplazar
+            </Button>
+            <Button
+              onClick={() => {
+                setSelectedDate(new Date())
+                void removeAssignment(todayKey)
+              }}
+            >
+              Quitar
+            </Button>
+          </div>
+        </section>
       )}
       <Modal
         isOpen={isPickerOpen}

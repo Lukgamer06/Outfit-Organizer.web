@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { OutfitBoard } from '@/components/board/OutfitBoard'
-import { Button, Modal, Spinner } from '@/components/common'
+import { Modal, Spinner } from '@/components/common'
 import { OutfitForm } from '@/components/outfit'
 import { db } from '@/db/dexie'
 import { useAuthStore } from '@/stores/authStore'
@@ -15,12 +15,11 @@ const errorMessage = (reason: unknown): string =>
 
 export const OutfitDetailPage = () => {
   const { id } = useParams<{ id: string }>()
-  const navigate = useNavigate()
 
   const storeOutfits = useOutfitStore((state) => state.outfits)
   const loadOutfits = useOutfitStore((state) => state.loadOutfits)
   const toggleFavorite = useOutfitStore((state) => state.toggleFavorite)
-  const deleteOutfit = useOutfitStore((state) => state.deleteOutfit)
+  const submitFeedback = useOutfitStore((state) => state.submitFeedback)
   const storeItems = useWardrobeStore((state) => state.items)
   const loadItems = useWardrobeStore((state) => state.loadItems)
 
@@ -30,7 +29,6 @@ export const OutfitDetailPage = () => {
   const [loading, setLoading] = useState(true)
   const [pageError, setPageError] = useState<string | null>(null)
   const [isEditOpen, setEditOpen] = useState(false)
-  const [isDeleting, setDeleting] = useState(false)
   const isMounted = useRef(false)
   const loadRequestId = useRef(0)
 
@@ -160,23 +158,6 @@ export const OutfitDetailPage = () => {
     }
   }
 
-  const handleDelete = async () => {
-    if (!id) return
-    setPageError(null)
-    setDeleting(true)
-    try {
-      await deleteOutfit(id)
-      if (isMounted.current) {
-        void navigate('/outfits')
-      }
-    } catch (reason: unknown) {
-      if (isMounted.current) {
-        setDeleting(false)
-        setPageError(errorMessage(reason))
-      }
-    }
-  }
-
   const handleEditSuccess = () => {
     if (!isMounted.current) return
     setEditOpen(false)
@@ -206,9 +187,20 @@ export const OutfitDetailPage = () => {
 
   return (
     <main className="outfit-detail-page">
-      <Link className="outfit-detail-page__back" to="/outfits">
-        ← Back to outfits
-      </Link>
+      <header className="outfit-detail-page__topbar">
+        <Link className="outfit-detail-page__back" to="/outfits">
+          ‹ Outfits
+        </Link>
+        <strong>Outfit</strong>
+        <button
+          aria-label={outfit?.isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+          className="outfit-detail-page__favorite-btn"
+          onClick={() => void handleToggleFavorite()}
+          type="button"
+        >
+          {outfit?.isFavorite ? '♥' : '♡'}
+        </button>
+      </header>
 
       {pageError && (
         <p className="outfit-detail-page__error" role="alert">
@@ -216,33 +208,18 @@ export const OutfitDetailPage = () => {
         </p>
       )}
 
-      <header className="outfit-detail-page__header">
-        <h1 className="outfit-detail-page__title">{outfit?.name}</h1>
-        <div className="outfit-detail-page__actions">
-          <button
-            aria-label={
-              outfit?.isFavorite ? 'Remove from favorites' : 'Add to favorites'
-            }
-            className="outfit-detail-page__favorite-btn"
-            onClick={() => void handleToggleFavorite()}
-            type="button"
-          >
-            {outfit?.isFavorite ? '★' : '☆'}
-          </button>
-          <Button onClick={() => setEditOpen(true)}>Edit</Button>
-          <Button disabled={isDeleting} onClick={() => void handleDelete()}>
-            {isDeleting ? 'Deleting…' : 'Delete'}
-          </Button>
-        </div>
-      </header>
-
       <div className="outfit-detail-page__board">
         <OutfitBoard height={600} items={items} width={600} />
       </div>
 
+      <section className="outfit-detail-page__name">
+        <span>Nombre</span>
+        <strong>{outfit?.name}</strong>
+      </section>
+
       {items.length > 0 && (
         <section>
-          <h2 className="outfit-detail-page__items-heading">Items</h2>
+          <h2 className="outfit-detail-page__items-heading">Prendas · {items.length}</h2>
           <ul className="outfit-detail-page__items-list">
             {items.map((item) => (
               <li className="outfit-detail-page__item" key={item.id}>
@@ -258,14 +235,46 @@ export const OutfitDetailPage = () => {
                     </span>
                   )}
                   <span className="outfit-detail-page__item-category">
-                    {item.category}
+                    {item.category} · {item.primaryColor}
                   </span>
                 </span>
+                <button
+                  aria-label={`Eliminar ${item.name ?? item.category} del outfit`}
+                  className="outfit-detail-page__item-remove"
+                  onClick={() => setEditOpen(true)}
+                  type="button"
+                >
+                  ×
+                </button>
               </li>
             ))}
           </ul>
         </section>
       )}
+      <button
+        className="outfit-detail-page__add"
+        onClick={() => setEditOpen(true)}
+        type="button"
+      >
+        ＋ Añadir prenda
+      </button>
+      <section className="outfit-detail-page__feedback">
+        <span>¿Te gusta este outfit?</span>
+        <button
+          aria-label="Feedback positivo"
+          onClick={() => id && void submitFeedback(id, true)}
+          type="button"
+        >
+          ♡
+        </button>
+        <button
+          aria-label="Feedback negativo"
+          onClick={() => id && void submitFeedback(id, false)}
+          type="button"
+        >
+          ♢
+        </button>
+      </section>
 
       <Modal
         isOpen={isEditOpen}

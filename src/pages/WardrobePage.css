@@ -1,7 +1,7 @@
 .wardrobe-page {
   margin: 0 auto;
   max-width: 390px;
-  padding: 56px 20px 110px;
+  padding: 44px 20px 110px;
   text-align: left;
 }
 
@@ -9,25 +9,113 @@
   align-items: flex-end;
   display: flex;
   justify-content: space-between;
-  margin-bottom: 1.25rem;
+  margin-bottom: 18px;
+  padding-right: 52px;
+  position: relative;
 }
 
 .wardrobe-page__header h1 {
   color: var(--text-heading);
-  font-size: 34px;
+  font-family: var(--sans);
+  font-size: 38px;
+  line-height: 1.05;
   letter-spacing: -0.02em;
   margin: 0;
 }
 
 .wardrobe-page__subtitle {
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 15px;
   margin: 2px 0 0;
 }
 
 .wardrobe-page__subtitle span {
   color: #a85a00;
   font-weight: 500;
+}
+
+.wardrobe-page__categories {
+  display: flex;
+  gap: 8px;
+  margin: 0 -20px 14px;
+  overflow-x: auto;
+  padding: 0 20px 4px;
+  scrollbar-width: none;
+}
+
+.wardrobe-page__category {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: #111;
+  flex: 0 0 auto;
+  font: 700 15px var(--sans);
+  min-height: 46px;
+  padding: 0 18px;
+}
+
+.wardrobe-page__category[aria-pressed='true'] {
+  background: var(--brand);
+  color: #fff;
+}
+
+.wardrobe-page__controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.wardrobe-page__filter-panel {
+  display: none;
+}
+
+.wardrobe-page__filter-button {
+  align-items: center;
+  appearance: none;
+  background: #fff;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #111;
+  display: flex;
+  font: 700 15px var(--sans);
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 14px;
+}
+
+.wardrobe-page__filter-count {
+  align-items: center;
+  background: var(--brand);
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 12px;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+}
+
+.wardrobe-page__sort {
+  flex: 1 1 auto;
+}
+
+.wardrobe-page__sort .wardrobe-sort-bar {
+  width: 100%;
+  font-size: 0;
+}
+
+.wardrobe-page__sort select {
+  background: #fff;
+  border: 0;
+  border-radius: 12px;
+  color: #111;
+  font-size: 15px;
+  height: 46px;
+  padding: 0 14px;
+  width: 100%;
 }
 
 .wardrobe-page__controls {
@@ -57,7 +145,8 @@
 
 .wardrobe-page__add-button {
   border-radius: 999px;
-  bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  bottom: auto;
+  top: 36px;
   background: var(--brand-soft) !important;
   border: 0 !important;
   border-radius: 22px !important;
@@ -66,7 +155,7 @@
   height: 44px;
   min-height: 44px !important;
   padding: 0 !important;
-  right: calc(50% - 175px + env(safe-area-inset-right, 0px));
+  right: calc(50% - 195px + env(safe-area-inset-right, 0px));
   width: 44px;
   box-shadow: var(--shadow);
   min-height: 3.5rem;

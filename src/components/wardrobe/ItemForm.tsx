@@ -50,6 +50,22 @@ const styleTags: readonly StyleTag[] = [
 ]
 
 const weatherWeights: readonly WeatherWeight[] = ['Light', 'Medium', 'Heavy']
+const categoryLabels: Record<ItemCategory, string> = {
+  Top: 'Top',
+  Bottom: 'Bottom',
+  Dress: 'Vestido',
+  Footwear: 'Calzado',
+  Accessory: 'Accesorio',
+  Outerwear: 'Abrigo',
+}
+const styleLabels: Record<StyleTag, string> = {
+  Casual: 'Casual',
+  Formal: 'Formal',
+  Sport: 'Deportivo',
+  Streetwear: 'Streetwear',
+  Business: 'Business',
+  Party: 'Fiesta',
+}
 
 type SuggestionField = keyof AutotagResult
 
@@ -472,20 +488,27 @@ export const ItemForm = ({
 
   return (
     <form className="wardrobe-item-form" onSubmit={handleSubmit}>
+      <header className="wardrobe-item-form__header">
+        <button type="button" onClick={onCancel}>Cancelar</button>
+        <strong>{initialItem ? 'Editar prenda' : 'Nueva prenda'}</strong>
+        <button type="submit" disabled={isSaving || isLoading}>
+          {isSaving ? 'Guardando…' : 'Guardar'}
+        </button>
+      </header>
       <fieldset className="wardrobe-image-picker">
-        <legend>Item image</legend>
+        <legend>Imagen de la prenda</legend>
         <div className="wardrobe-image-picker__actions">
           <Button
             disabled={isLoading || isSaving}
             onClick={() => cameraInputRef.current?.click()}
           >
-            Take photo
+            Añadir foto
           </Button>
           <Button
             disabled={isLoading || isSaving}
             onClick={() => galleryInputRef.current?.click()}
           >
-            Upload from gallery
+            Subir de galería
           </Button>
         </div>
         <input
@@ -541,7 +564,7 @@ export const ItemForm = ({
 
       <div className="wardrobe-item-form__fields">
         <div className="ui-field">
-          <label htmlFor="item-category">Category</label>
+          <label htmlFor="item-category">Categoría</label>
           <select
             id="item-category"
             name="category"
@@ -557,7 +580,7 @@ export const ItemForm = ({
             <option value="">Select a category</option>
             {categories.map((category) => (
               <option key={category} value={category}>
-                {category}
+                {categoryLabels[category]}
               </option>
             ))}
           </select>
@@ -565,7 +588,7 @@ export const ItemForm = ({
         </div>
 
         <div className="ui-field">
-          <label htmlFor="item-primary-color">Primary color</label>
+          <label htmlFor="item-primary-color">Color principal</label>
           <select
             id="item-primary-color"
             name="primaryColor"
@@ -590,14 +613,14 @@ export const ItemForm = ({
 
         <Input
           id="item-name"
-          label="Name (optional)"
+          label="Nombre"
           name="name"
           onChange={(event) => updateField('name', event.currentTarget.value)}
           value={fields.name}
         />
 
         <fieldset className="wardrobe-style-tags">
-          <legend>Style tags</legend>
+          <legend>Estilos (mínimo uno)</legend>
           {styleTags.map((tag) => (
             <label className="wardrobe-choice" key={tag}>
               <input
@@ -615,7 +638,7 @@ export const ItemForm = ({
                 type="checkbox"
                 value={tag}
               />
-              {tag}
+              {styleLabels[tag]}
             </label>
           ))}
           {renderSuggestionControls('styleTags')}

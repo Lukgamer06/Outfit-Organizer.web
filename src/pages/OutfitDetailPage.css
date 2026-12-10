@@ -1,8 +1,30 @@
 .outfit-detail-page {
   margin: 0 auto;
-  max-width: 72rem;
-  padding: 2rem 1.5rem;
+  max-width: 430px;
+  padding: 0 20px 110px;
   text-align: left;
+}
+
+.outfit-detail-page__topbar {
+  align-items: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  height: 72px;
+  margin: 0 -20px 14px;
+  padding: 0 20px;
+}
+
+.outfit-detail-page__topbar strong {
+  color: #111;
+  font-size: 18px;
+}
+
+.outfit-detail-page__favorite-btn {
+  color: #ef4444;
+  justify-self: end;
+  font-size: 28px;
 }
 
 .outfit-detail-page__back {
@@ -64,7 +86,115 @@
 .outfit-detail-page__board {
   line-height: 0;
   margin-bottom: 1.5rem;
-  max-width: 600px;
+  background: #fff;
+  border-radius: 20px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.outfit-detail-page__board canvas {
+  height: auto !important;
+  width: 100% !important;
+}
+
+.outfit-detail-page__name {
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  margin-top: 12px;
+  min-height: 64px;
+  padding: 12px 18px;
+}
+
+.outfit-detail-page__name span {
+  color: #111;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.outfit-detail-page__items-heading {
+  font-family: var(--sans);
+  margin: 22px 0 10px;
+  text-transform: none;
+}
+
+.outfit-detail-page__items-list {
+  display: grid;
+  flex-wrap: nowrap;
+  gap: 0;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.outfit-detail-page__item {
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  min-height: 72px;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.outfit-detail-page__item-thumb {
+  background: #ececf1;
+  border-radius: 8px;
+  height: 56px;
+  width: 56px;
+}
+
+.outfit-detail-page__item-info {
+  flex: 1;
+  font-size: 16px;
+}
+
+.outfit-detail-page__item-category {
+  color: #666;
+  font-size: 14px;
+}
+
+.outfit-detail-page__item-remove {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: #666;
+  font-size: 28px;
+  padding: 10px;
+}
+
+.outfit-detail-page__add {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--brand);
+  font: 700 16px var(--sans);
+  min-height: 54px;
+  width: 100%;
+}
+
+.outfit-detail-page__feedback {
+  align-items: center;
+  background: #fff;
+  border-radius: 12px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 48px 48px;
+  margin-top: 8px;
+  min-height: 64px;
+  padding: 8px 12px 8px 18px;
+}
+
+.outfit-detail-page__feedback button {
+  appearance: none;
+  background: #f6f6f8;
+  border: 0;
+  border-radius: 10px;
+  color: #666;
+  font-size: 22px;
+  height: 48px;
 }
 
 .outfit-detail-page__items-heading {
