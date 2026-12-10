@@ -131,7 +131,6 @@ export const OutfitsPage = () => {
     <main className="outfits-page">
       <header className="outfits-page__header">
         <h1>Outfits</h1>
-        <p>{outfits.length} outfits</p>
         <Button
           aria-label="Crear outfit"
           className="outfits-page__add-button"
@@ -139,6 +138,7 @@ export const OutfitsPage = () => {
         >
           +
         </Button>
+        <p>{outfits.length} outfits</p>
       </header>
       <nav aria-label="Outfit filters" className="outfits-page__tabs">
         <button
