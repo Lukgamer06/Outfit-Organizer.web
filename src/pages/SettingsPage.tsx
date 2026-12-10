@@ -91,7 +91,7 @@ export const SettingsPage = () => {
       </section>
 
       <section className="settings-page__section">
-        <h2 className="settings-page__section-title">Account</h2>
+        <h2 className="settings-page__section-title">Cuenta</h2>
         <Button
           className="settings-page__sign-out"
           disabled={isLoading}

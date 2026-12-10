@@ -93,7 +93,7 @@ export const GeneratorPage = () => {
       </header>
 
       <section aria-label="Preferences" className="generator-page__preferences">
-        <h2 className="generator-page__section-heading">Your Preferences</h2>
+        <h2 className="generator-page__section-heading">Tus preferencias</h2>
         <PreferencesForm />
       </section>
 
@@ -103,7 +103,7 @@ export const GeneratorPage = () => {
           disabled={isGenerating}
           onClick={handleGenerate}
         >
-          {isGenerating ? 'Generating…' : 'Generate Suggestions'}
+          {isGenerating ? 'Generando…' : 'Generar sugerencias'}
         </Button>
       </div>
 
@@ -119,10 +119,10 @@ export const GeneratorPage = () => {
 
       {showEmpty && (
         <div className="generator-page__empty" role="status">
-          <p className="generator-page__empty-title">No matching items</p>
+          <p className="generator-page__empty-title">Sin prendas compatibles</p>
           <p className="generator-page__empty-hint">
-            Try broadening your preferences by removing style tag or color
-            filters, or add more items to your wardrobe.
+            Amplía tus preferencias quitando filtros de estilo o color,
+            o añade más prendas a tu armario.
           </p>
         </div>
       )}
@@ -132,7 +132,7 @@ export const GeneratorPage = () => {
           aria-label="Current suggestion"
           className="generator-page__suggestion"
         >
-          <h2 className="generator-page__section-heading">Suggested Outfit</h2>
+          <h2 className="generator-page__section-heading">Outfit sugerido</h2>
           <SuggestionCard
             items={topSuggestionItems}
             key={topSuggestion.id}
@@ -142,8 +142,8 @@ export const GeneratorPage = () => {
           />
           {suggestions.length > 1 && (
             <p className="generator-page__remaining" aria-live="polite">
-              {suggestions.length - 1} more suggestion
-              {suggestions.length - 1 === 1 ? '' : 's'} available
+              {suggestions.length - 1} sugerencia
+              {suggestions.length - 1 === 1 ? '' : 's'} disponible
             </p>
           )}
         </section>

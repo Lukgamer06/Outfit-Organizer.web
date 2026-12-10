@@ -575,11 +575,12 @@ export const ItemForm = ({
           />
         )}
         <Button
+          aria-label="Autotag with AI"
           className="wardrobe-item-form__autotag"
           disabled={!imageFile || isLoading || isSaving}
           onClick={handleAutotag}
         >
-          Autotag with AI
+          ✦ Autocompletar con IA
         </Button>
       </fieldset>
 
@@ -717,7 +718,7 @@ export const ItemForm = ({
         <div className="wardrobe-temperature-fields">
           <Input
             id="item-min-temp"
-            label="Minimum temperature (°C)"
+            label="Temperatura mínima (°C)"
             name="minTemp"
             onChange={(event) =>
               updateField('minTemp', event.currentTarget.value)
@@ -730,7 +731,7 @@ export const ItemForm = ({
           {renderSuggestionControls('minTemp')}
           <Input
             id="item-max-temp"
-            label="Maximum temperature (°C)"
+            label="Temperatura máxima (°C)"
             name="maxTemp"
             onChange={(event) =>
               updateField('maxTemp', event.currentTarget.value)
@@ -743,23 +744,34 @@ export const ItemForm = ({
           {renderSuggestionControls('maxTemp')}
         </div>
 
-        <label className="wardrobe-choice" htmlFor="item-rain-suitable">
+        <div className="wardrobe-rain-control">
+          <span>Apto para lluvia</span>
           <input
             aria-checked={fields.rainSuitable}
             checked={fields.rainSuitable}
             id="item-rain-suitable"
+            hidden
             onChange={(event) =>
               updateField('rainSuitable', event.currentTarget.checked)
             }
             role="switch"
             type="checkbox"
           />
-          Apto para lluvia
-        </label>
+          <button
+            aria-pressed={fields.rainSuitable}
+            className="wardrobe-rain-button"
+            onClick={() =>
+              updateField('rainSuitable', !fields.rainSuitable)
+            }
+            type="button"
+          >
+            {fields.rainSuitable ? 'Sí' : 'No'}
+          </button>
+        </div>
         {renderSuggestionControls('rainSuitable')}
 
         <div className="ui-field">
-          <label htmlFor="item-weather-weight">Weather weight</label>
+          <label htmlFor="item-weather-weight">Peso climático</label>
           <select
             id="item-weather-weight"
             name="weatherWeight"
@@ -807,7 +819,7 @@ export const ItemForm = ({
 
       <div className="wardrobe-item-form__actions">
         <Button disabled={isSaving || isLoading} type="submit">
-          {isSaving ? <Spinner label="Saving item" /> : 'Save item'}
+          {isSaving ? <Spinner label="Guardando prenda" /> : 'Guardar prenda'}
         </Button>
         {onCancel && (
           <Button disabled={isSaving || isLoading} onClick={onCancel}>

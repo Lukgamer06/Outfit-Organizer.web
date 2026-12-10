@@ -314,6 +314,37 @@ label.wardrobe-choice[for='item-rain-suitable'] input:checked::after {
   transform: translateX(20px);
 }
 
+.wardrobe-rain-control {
+  align-items: center;
+  background: #fff;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 8px 12px;
+}
+
+.wardrobe-rain-control > span {
+  color: #111;
+  font-weight: 700;
+}
+
+.wardrobe-rain-button {
+  appearance: none;
+  background: #ececf2;
+  border: 0;
+  border-radius: 999px;
+  color: #111;
+  font: 700 14px var(--sans);
+  min-height: 40px;
+  min-width: 72px;
+}
+
+.wardrobe-rain-button[aria-pressed='true'] {
+  background: var(--brand);
+  color: #fff;
+}
+
 .wardrobe-item-form select {
   background: var(--bg);
   border: 1px solid var(--border);

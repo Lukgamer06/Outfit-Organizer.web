@@ -30,8 +30,8 @@ export const WardrobePage = () => {
   const [isFiltersOpen, setFiltersOpen] = useState(false)
   const categories: Array<{ value: ItemCategory | ''; label: string }> = [
     { value: '', label: 'Todo' },
-    { value: 'Top', label: 'Tops' },
-    { value: 'Bottom', label: 'Bottoms' },
+    { value: 'Top', label: 'Superiores' },
+    { value: 'Bottom', label: 'Inferiores' },
     { value: 'Dress', label: 'Vestidos' },
     { value: 'Footwear', label: 'Calzado' },
     { value: 'Accessory', label: 'Accesorios' },

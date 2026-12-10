@@ -74,12 +74,31 @@ export const AuthPage = () => {
 
   return (
     <main className="auth-page">
-      <div className="auth-page__brand" aria-hidden="true">
-        <svg viewBox="0 0 48 48">
-          <path d="M24 10c0-3 2.2-5 5-5 2.8 0 5 2.2 5 5 0 2.3-1.5 4.2-3.6 4.8" />
-          <path d="M24 10c-2.8 0-5 2.2-5 5 0 1.8 1 3.4 2.5 4.2l-12 12.2c-1.2 1.2-.3 3.1 1.3 3.1h26.4c1.7 0 2.5-2 1.3-3.1l-12-12.2" />
-        </svg>
-      </div>
+      {mode !== 'reset' && (
+        <div className="auth-page__brand" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path d="M24 10c0-3 2.2-5 5-5 2.8 0 5 2.2 5 5 0 2.3-1.5 4.2-3.6 4.8" />
+            <path d="M24 10c-2.8 0-5 2.2-5 5 0 1.8 1 3.4 2.5 4.2l-12 12.2c-1.2 1.2-.3 3.1 1.3 3.1h26.4c1.7 0 2.5-2 1.3-3.1l-12-12.2" />
+          </svg>
+        </div>
+      )}
+      {mode === 'reset' && (
+        <Button
+          className="auth-page__back"
+          onClick={() => changeMode('login')}
+          type="button"
+        >
+          ‹ Iniciar sesión
+        </Button>
+      )}
+      {mode === 'reset' && (
+        <div className="auth-page__reset-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <circle cx="16" cy="24" r="7" />
+            <path d="M23 24h17M34 24v7M29 24v4" />
+          </svg>
+        </div>
+      )}
       <h1>{title}</h1>
       {mode === 'login' && (
         <p className="auth-page__intro">
@@ -112,23 +131,6 @@ export const AuthPage = () => {
               </Button>
             ))}
         </div>
-      )}
-      {mode === 'reset' && (
-        <>
-          <div className="auth-page__reset-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48">
-              <circle cx="16" cy="24" r="7" />
-              <path d="M23 24h17M34 24v7M29 24v4" />
-            </svg>
-          </div>
-          <Button
-            className="auth-page__back"
-            onClick={() => changeMode('login')}
-            type="button"
-          >
-            ‹ Iniciar sesión
-          </Button>
-        </>
       )}
       <section
         aria-labelledby={`auth-tab-${mode}`}

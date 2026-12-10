@@ -402,7 +402,8 @@ describe('ItemForm', () => {
     const autotagButton = getElement(
       form,
       (element) =>
-        element.type === Button && element.props.children === 'Autotag with AI',
+        element.type === Button &&
+        element.props['aria-label'] === 'Autotag with AI',
     )
     const onClick = autotagButton.props.onClick as () => Promise<void>
     await onClick()

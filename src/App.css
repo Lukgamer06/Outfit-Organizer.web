@@ -182,12 +182,8 @@
     color: #fff;
   }
 
-  .app-bottom-nav {
-    display: none;
-  }
-
   .app-content {
-    padding-bottom: 2rem;
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
   }
 }
 
