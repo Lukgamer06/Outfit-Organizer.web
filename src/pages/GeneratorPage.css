@@ -83,10 +83,58 @@
   border-radius: 20px;
   color: #fff;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr 90px;
   margin-bottom: 18px;
   min-height: 150px;
   padding: 18px 22px;
+}
+
+.weather-banner__heading {
+  align-items: center;
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.weather-banner__pin {
+  font-size: 20px;
+}
+
+.weather-banner__icon {
+  font-size: 44px;
+  justify-self: end;
+  margin-left: auto;
+}
+
+.weather-banner__current {
+  align-self: end;
+  font-size: 64px;
+  font-weight: 500;
+  grid-column: 1;
+  line-height: 0.9;
+}
+
+.weather-banner__conditions {
+  align-self: end;
+  grid-column: 1;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.weather-banner__range {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  justify-content: flex-end;
+  text-align: right;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.weather-banner__location {
+  display: none;
 }
 
 .weather-banner__location {
@@ -129,6 +177,23 @@
   font-size: 20px;
   font-weight: 800;
   margin: 12px 4px;
+}
+
+.suggestion-card__chips {
+  display: flex;
+  gap: 6px;
+  margin: 0 4px 12px;
+  overflow-x: auto;
+}
+
+.suggestion-card__chips span {
+  background: #edf0ff;
+  border-radius: 999px;
+  color: var(--brand);
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 10px;
 }
 
 .suggestion-card__actions {

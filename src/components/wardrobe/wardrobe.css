@@ -178,6 +178,142 @@
   font-size: 17px;
 }
 
+.wardrobe-item-form__autotag {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--brand) !important;
+  margin: 8px auto 0;
+  min-height: 44px;
+  width: 100%;
+}
+
+.wardrobe-category-grid,
+.wardrobe-weight-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 10px;
+}
+
+.wardrobe-category-option,
+.wardrobe-weight-option {
+  appearance: none;
+  background: #ececf2;
+  border: 0;
+  border-radius: 999px;
+  color: #111;
+  font: 700 14px var(--sans);
+  min-height: 44px;
+}
+
+.wardrobe-category-option[aria-pressed='true'],
+.wardrobe-weight-option[aria-pressed='true'] {
+  background: var(--brand);
+  color: #fff;
+}
+
+.wardrobe-category-grid + .wardrobe-suggestion,
+.wardrobe-weight-grid + .wardrobe-suggestion {
+  grid-column: 1 / -1;
+}
+
+.wardrobe-color-grid {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(6, 44px);
+  justify-content: space-between;
+  margin-top: 10px;
+  padding: 12px;
+}
+
+.wardrobe-color-option {
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #dfe1e8;
+  height: 44px;
+  padding: 0;
+  width: 44px;
+}
+
+.wardrobe-color-option[aria-pressed='true'] {
+  box-shadow: 0 0 0 3px var(--brand);
+}
+
+.wardrobe-temperature-preset {
+  display: grid;
+  gap: 8px;
+}
+
+.wardrobe-temperature-preset label {
+  color: #111;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wardrobe-temperature-preset select {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  width: 100%;
+}
+
+.wardrobe-item-form .ui-field:has(#item-category),
+.wardrobe-item-form .ui-field:has(#item-primary-color),
+.wardrobe-item-form .ui-field:has(#item-weather-weight) {
+  border: 0;
+  display: block;
+}
+
+.wardrobe-item-form #item-category,
+.wardrobe-item-form #item-primary-color,
+.wardrobe-item-form #item-weather-weight {
+  display: none;
+}
+
+label.wardrobe-choice[for='item-rain-suitable'] {
+  background: #fff;
+  border-radius: 14px;
+  min-height: 52px;
+  padding: 8px 12px;
+  width: 100%;
+}
+
+label.wardrobe-choice[for='item-rain-suitable'] input {
+  appearance: none;
+  background: #dfe1e8;
+  border-radius: 999px;
+  height: 28px;
+  margin-left: auto;
+  order: 2;
+  position: relative;
+  width: 48px;
+}
+
+label.wardrobe-choice[for='item-rain-suitable'] input::after {
+  background: #fff;
+  border-radius: 50%;
+  content: '';
+  height: 22px;
+  left: 3px;
+  position: absolute;
+  top: 3px;
+  width: 22px;
+  transition: transform 120ms ease;
+}
+
+label.wardrobe-choice[for='item-rain-suitable'] input:checked {
+  background: var(--brand);
+}
+
+label.wardrobe-choice[for='item-rain-suitable'] input:checked::after {
+  transform: translateX(20px);
+}
+
 .wardrobe-item-form select {
   background: var(--bg);
   border: 1px solid var(--border);

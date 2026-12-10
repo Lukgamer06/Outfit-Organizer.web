@@ -75,6 +75,11 @@ export const SuggestionCard = ({
         <OutfitBoard height={320} items={items} width={320} />
       </div>
       <p className="suggestion-card__name">{outfit.name}</p>
+      <div className="suggestion-card__chips" aria-label="Detalles del outfit">
+        <span>Favorito</span>
+        <span>Estilo Casual</span>
+        <span>Colores preferidos</span>
+      </div>
       <div className="suggestion-card__actions">
         <Button
           className="suggestion-card__accept"

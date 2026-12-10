@@ -27,6 +27,21 @@ const allStyleTags: readonly StyleTag[] = [
   'Party',
 ]
 
+const colorHex: Record<ColorTag, string> = {
+  Black: '#17191f',
+  White: '#ffffff',
+  Gray: '#9aa0a6',
+  Blue: '#4c66d9',
+  Red: '#ef4444',
+  Green: '#22a06b',
+  Brown: '#8b5a36',
+  Beige: '#dfc89f',
+  Pink: '#f4a5b7',
+  Purple: '#7c4db1',
+  Yellow: '#e8bf32',
+  Orange: '#ed8a42',
+}
+
 interface CheckboxGroupProps<T extends string> {
   legend: string
   name: string
@@ -59,7 +74,15 @@ const CheckboxGroup = <T extends string>({
             type="checkbox"
             value={option}
           />
-          {option}
+          {name === 'colors' ? (
+            <span
+              aria-label={option}
+              className="preferences-form__color"
+              style={{ backgroundColor: colorHex[option as ColorTag] }}
+            />
+          ) : (
+            option
+          )}
         </label>
       ))}
     </div>

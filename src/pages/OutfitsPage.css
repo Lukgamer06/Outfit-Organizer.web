@@ -7,6 +7,8 @@
 
 .outfits-page__header {
   margin-bottom: 18px;
+  padding-right: 54px;
+  position: relative;
 }
 
 .outfits-page__header h1 {
@@ -61,7 +63,9 @@
 .outfits-page__add-button {
   border-radius: 999px;
   bottom: auto;
-  top: 36px;
+  position: absolute;
+  right: 0;
+  top: 0;
   background: var(--brand-soft) !important;
   border: 0 !important;
   border-radius: 22px !important;

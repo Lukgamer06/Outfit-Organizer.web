@@ -1,4 +1,5 @@
 import type { Item } from '@/types'
+import { db } from '@/db/dexie'
 
 interface BoardCell {
   x: number
@@ -12,23 +13,39 @@ interface BoardOptions {
   height: number
 }
 
-const loadImage = (item: Item): Promise<HTMLImageElement> =>
+const loadImageFromUrl = (
+  url: string,
+  crossOrigin = true,
+): Promise<HTMLImageElement> =>
   new Promise((resolve, reject) => {
     const image = new Image()
-    image.crossOrigin = 'anonymous'
+    if (crossOrigin) image.crossOrigin = 'anonymous'
     image.onload = () => {
       if (image.naturalWidth === 0 || image.naturalHeight === 0) {
-        reject(new Error(`Invalid image dimensions: ${item.imageUrl}`))
+        reject(new Error(`Invalid image dimensions: ${url}`))
         return
       }
-
       resolve(image)
     }
-    image.onerror = () => {
-      reject(new Error(`Unable to load outfit item image: ${item.imageUrl}`))
-    }
-    image.src = item.imageUrl
+    image.onerror = () => reject(new Error(`Unable to load image: ${url}`))
+    image.src = url
   })
+
+const loadImage = async (item: Item): Promise<HTMLImageElement> => {
+  try {
+    return await loadImageFromUrl(item.imageUrl)
+  } catch (remoteError: unknown) {
+    if (!item.imageLocalKey) throw remoteError
+    const storedImage = await db.imageBlobs.get(item.imageLocalKey)
+    if (!storedImage) throw remoteError
+    const objectUrl = URL.createObjectURL(storedImage.blob)
+    try {
+      return await loadImageFromUrl(objectUrl, false)
+    } finally {
+      URL.revokeObjectURL(objectUrl)
+    }
+  }
+}
 
 const computeLayout = (count: number, W: number, H: number): BoardCell[] => {
   if (count === 1) return [{ x: 0, y: 0, w: W, h: H }]

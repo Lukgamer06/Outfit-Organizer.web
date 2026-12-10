@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { OutfitBoard } from '@/components/board/OutfitBoard'
-import { Modal, Spinner } from '@/components/common'
+import { ItemImage, Modal, Spinner } from '@/components/common'
 import { OutfitForm } from '@/components/outfit'
 import { db } from '@/db/dexie'
 import { useAuthStore } from '@/stores/authStore'
@@ -223,10 +223,10 @@ export const OutfitDetailPage = () => {
           <ul className="outfit-detail-page__items-list">
             {items.map((item) => (
               <li className="outfit-detail-page__item" key={item.id}>
-                <img
+                <ItemImage
                   alt={item.name ?? item.category}
                   className="outfit-detail-page__item-thumb"
-                  src={item.imageUrl}
+                  item={item}
                 />
                 <span className="outfit-detail-page__item-info">
                   {item.name && (

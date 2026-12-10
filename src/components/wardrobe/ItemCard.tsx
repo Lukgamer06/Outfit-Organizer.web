@@ -1,5 +1,5 @@
 import type { Item } from '@/types'
-import { Badge } from '@/components/common'
+import { Badge, ItemImage } from '@/components/common'
 
 export interface ItemCardProps {
   item: Item
@@ -41,10 +41,10 @@ export const ItemCard = ({ item, onSelect }: ItemCardProps) => {
         type="button"
       >
         {item.imageUrl ? (
-          <img
+          <ItemImage
             alt={displayName}
             className="wardrobe-item-card__image"
-            src={item.imageUrl}
+            item={item}
           />
         ) : (
           <span

@@ -37,9 +37,11 @@ export const CalendarPage = () => {
   const todayKey = dateKey(new Date())
   const todayAssignment =
     assignments.find(({ date }) => date === todayKey) ?? selectedAssignment
-  const todayOutfit = todayAssignment
-    ? outfits.find((outfit) => outfit.id === todayAssignment.outfitId)
-    : undefined
+  const visibleAssignment = selectedAssignment ?? todayAssignment
+  const visibleOutfit =
+    visibleAssignment
+      ? outfits.find((outfit) => outfit.id === visibleAssignment.outfitId)
+      : undefined
 
   useEffect(() => {
     let isMounted = true
@@ -191,26 +193,28 @@ export const CalendarPage = () => {
           )}
         </>
       )}
-      {todayOutfit && (
+      {visibleOutfit && (
         <section className="calendar-page__selected">
           <p>
-            {new Date().toLocaleDateString('es-ES', {
+            {(selectedDate ?? new Date()).toLocaleDateString('es-ES', {
               weekday: 'long',
               day: 'numeric',
               month: 'long',
-            })} · Hoy
+            })}
+            {(selectedDate ? dateKey(selectedDate) === todayKey : true) ? ' · Hoy' : ''}
           </p>
-          <strong>{todayOutfit.name}</strong>
+          <strong>{visibleOutfit.name}</strong>
           <div className="calendar-page__selected-board">
             <BoardThumbnail
-              items={itemsByOutfit?.get(todayOutfit.id) ?? []}
+              items={itemsByOutfit?.get(visibleOutfit.id) ?? []}
             />
           </div>
           <div className="calendar-page__selected-actions">
             <Button
               onClick={() => {
-                setSelectedDate(new Date())
-                setSelectedOutfitId(todayOutfit.id)
+                const date = selectedDate ?? new Date()
+                setSelectedDate(date)
+                setSelectedOutfitId(visibleOutfit.id)
                 setPickerOpen(true)
               }}
             >
@@ -218,8 +222,9 @@ export const CalendarPage = () => {
             </Button>
             <Button
               onClick={() => {
-                setSelectedDate(new Date())
-                void removeAssignment(todayKey)
+                const date = selectedDate ?? new Date()
+                setSelectedDate(date)
+                void removeAssignment(dateKey(date))
               }}
             >
               Quitar

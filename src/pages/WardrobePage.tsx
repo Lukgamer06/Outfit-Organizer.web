@@ -27,12 +27,15 @@ export const WardrobePage = () => {
   const [isFormOpen, setFormOpen] = useState(false)
   const [selectedItem, setSelectedItem] = useState<Item | undefined>()
   const [pageError, setPageError] = useState<string | null>(null)
+  const [isFiltersOpen, setFiltersOpen] = useState(false)
   const categories: Array<{ value: ItemCategory | ''; label: string }> = [
     { value: '', label: 'Todo' },
     { value: 'Top', label: 'Tops' },
     { value: 'Bottom', label: 'Bottoms' },
     { value: 'Dress', label: 'Vestidos' },
     { value: 'Footwear', label: 'Calzado' },
+    { value: 'Accessory', label: 'Accesorios' },
+    { value: 'Outerwear', label: 'Abrigos' },
   ]
 
   useEffect(() => {
@@ -130,12 +133,10 @@ export const WardrobePage = () => {
         })}
       </nav>
       <div className="wardrobe-page__controls">
-        <div className="wardrobe-page__filter-panel">
-          <FilterBar />
-        </div>
         <button
+          aria-expanded={isFiltersOpen}
           className="wardrobe-page__filter-button"
-          onClick={() => setFilters({ categories: filters.categories })}
+          onClick={() => setFiltersOpen((open) => !open)}
           type="button"
         >
           <span aria-hidden="true">≡</span> Filtros
@@ -144,6 +145,16 @@ export const WardrobePage = () => {
           </span>
         </button>
         <div className="wardrobe-page__sort"><SortBar /></div>
+      </div>
+      <div
+        className={[
+          'wardrobe-page__filter-panel',
+          isFiltersOpen && 'wardrobe-page__filter-panel--open',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        <FilterBar />
       </div>
       {!hydrated && !pageError && <Spinner label="Loading wardrobe" />}
       {hydrated && items.length === 0 && (

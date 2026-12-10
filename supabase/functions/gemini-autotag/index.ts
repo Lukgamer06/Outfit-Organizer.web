@@ -71,15 +71,7 @@ Also return minTemp and maxTemp as numbers in Celsius, and rainSuitable as a boo
 Return exactly these keys: category, primaryColor, styleTags, minTemp, maxTemp, rainSuitable, weatherWeight.
 If a value cannot be determined, choose the closest suitable value from the allowed enums.`
 
-  const response = await fetch(
-    'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': geminiKey,
-      },
-      body: JSON.stringify({
+  const requestBody = JSON.stringify({
         contents: [
           {
             parts: [
@@ -159,19 +151,99 @@ If a value cannot be determined, choose the closest suitable value from the allo
             ],
           },
         },
-      }),
-    },
-  )
+      })
 
-  if (!response.ok) {
-    return new Response('Gemini API error', {
-      status: 502,
-      headers: corsHeaders,
-    })
+  let response: Response | undefined
+  let responsePayload: unknown
+  let providerStatus = 0
+  let providerError = ''
+  let availableModels: string[] = []
+
+  try {
+    const modelsResponse = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(geminiKey)}`,
+    )
+    if (modelsResponse.ok) {
+      const modelsPayload = await modelsResponse.json()
+      const models = (modelsPayload as {
+        models?: Array<{
+          name?: unknown
+          supportedGenerationMethods?: unknown
+        }>
+      }).models
+      if (Array.isArray(models)) {
+        availableModels = models
+          .filter(
+            (model) =>
+              typeof model.name === 'string' &&
+              Array.isArray(model.supportedGenerationMethods) &&
+              model.supportedGenerationMethods.includes('generateContent'),
+          )
+          .map((model) => model.name as string)
+          .slice(0, 30)
+      }
+    } else {
+      providerStatus = modelsResponse.status
+      const errorPayload = await modelsResponse.json()
+      const error = (errorPayload as { error?: { message?: unknown } }).error
+      providerError =
+        typeof error?.message === 'string'
+          ? error.message.slice(0, 300)
+          : `HTTP ${modelsResponse.status}`
+    }
+  } catch (error: unknown) {
+    providerError =
+      error instanceof Error ? error.message.slice(0, 300) : 'Model discovery failed'
+  }
+  for (const model of [
+    'gemini-3.8-flash',
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-2.0-flash',
+  ]) {
+    response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': geminiKey,
+        },
+        body: requestBody,
+      },
+    )
+    providerStatus = response.status
+    if (response.ok) {
+      responsePayload = await response.json()
+      break
+    }
+    try {
+      const errorPayload = await response.json()
+      const error = (errorPayload as { error?: { message?: unknown } }).error
+      providerError =
+        typeof error?.message === 'string'
+          ? error.message.slice(0, 300)
+          : `HTTP ${response.status}`
+    } catch {
+      providerError = `HTTP ${response.status}`
+    }
   }
 
-  const payload = await response.json()
-  return new Response(JSON.stringify(payload), {
+  if (!response?.ok) {
+    return new Response(
+      JSON.stringify({
+        error: 'Gemini API error',
+        providerStatus,
+        providerError,
+        availableModels,
+      }),
+      {
+        status: 502,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      },
+    )
+  }
+  return new Response(JSON.stringify(responsePayload), {
     status: 200,
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   })

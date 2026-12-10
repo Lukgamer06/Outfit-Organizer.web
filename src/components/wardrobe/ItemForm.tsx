@@ -50,6 +50,20 @@ const styleTags: readonly StyleTag[] = [
 ]
 
 const weatherWeights: readonly WeatherWeight[] = ['Light', 'Medium', 'Heavy']
+const colorHex: Record<ColorTag, string> = {
+  Black: '#17191f',
+  White: '#ffffff',
+  Gray: '#9aa0a6',
+  Blue: '#4c66d9',
+  Red: '#ef4444',
+  Green: '#22a06b',
+  Brown: '#8b5a36',
+  Beige: '#dfc89f',
+  Pink: '#f4a5b7',
+  Purple: '#7c4db1',
+  Yellow: '#e8bf32',
+  Orange: '#ed8a42',
+}
 const categoryLabels: Record<ItemCategory, string> = {
   Top: 'Top',
   Bottom: 'Bottom',
@@ -560,6 +574,13 @@ export const ItemForm = ({
             src={imagePreviewUrl}
           />
         )}
+        <Button
+          className="wardrobe-item-form__autotag"
+          disabled={!imageFile || isLoading || isSaving}
+          onClick={handleAutotag}
+        >
+          Autotag with AI
+        </Button>
       </fieldset>
 
       <div className="wardrobe-item-form__fields">
@@ -584,6 +605,19 @@ export const ItemForm = ({
               </option>
             ))}
           </select>
+          <div className="wardrobe-category-grid" aria-label="Categorías">
+            {categories.map((category) => (
+              <button
+                aria-pressed={fields.category === category}
+                className="wardrobe-category-option"
+                key={category}
+                onClick={() => updateField('category', category)}
+                type="button"
+              >
+                {categoryLabels[category]}
+              </button>
+            ))}
+          </div>
           {renderSuggestionControls('category')}
         </div>
 
@@ -608,6 +642,21 @@ export const ItemForm = ({
               </option>
             ))}
           </select>
+          <div className="wardrobe-color-grid" aria-label="Colores principales">
+            {colors.map((color) => (
+              <button
+                aria-label={color}
+                aria-pressed={fields.primaryColor === color}
+                className="wardrobe-color-option"
+                key={color}
+                onClick={() => updateField('primaryColor', color)}
+                style={{ backgroundColor: colorHex[color] }}
+                type="button"
+              >
+                <span aria-hidden="true" />
+              </button>
+            ))}
+          </div>
           {renderSuggestionControls('primaryColor')}
         </div>
 
@@ -644,6 +693,27 @@ export const ItemForm = ({
           {renderSuggestionControls('styleTags')}
         </fieldset>
 
+        <div className="wardrobe-temperature-preset">
+          <label htmlFor="item-temperature-preset">Rango de temperatura</label>
+          <select
+            id="item-temperature-preset"
+            onChange={(event) => {
+              const [min, max] = event.currentTarget.value.split('-')
+              if (min !== undefined && max !== undefined) {
+                updateField('minTemp', min)
+                updateField('maxTemp', max)
+              }
+            }}
+            value=""
+          >
+            <option value="">Seleccionar rango</option>
+            <option value="-5-10">-5–10° Frío</option>
+            <option value="10-18">10–18° Fresco</option>
+            <option value="15-20">15–20° Templado</option>
+            <option value="18-28">18–28° Cálido</option>
+            <option value="25-40">25–40° Calor</option>
+          </select>
+        </div>
         <div className="wardrobe-temperature-fields">
           <Input
             id="item-min-temp"
@@ -684,7 +754,7 @@ export const ItemForm = ({
             role="switch"
             type="checkbox"
           />
-          Suitable for rain
+          Apto para lluvia
         </label>
         {renderSuggestionControls('rainSuitable')}
 
@@ -713,6 +783,19 @@ export const ItemForm = ({
               </option>
             ))}
           </select>
+          <div className="wardrobe-weight-grid" aria-label="Peso climático">
+            {weatherWeights.map((weight) => (
+              <button
+                aria-pressed={fields.weatherWeight === weight}
+                className="wardrobe-weight-option"
+                key={weight}
+                onClick={() => updateField('weatherWeight', weight)}
+                type="button"
+              >
+                {weight === 'Light' ? 'Ligero' : weight === 'Medium' ? 'Medio' : 'Pesado'}
+              </button>
+            ))}
+          </div>
           {renderSuggestionControls('weatherWeight')}
         </div>
       </div>
@@ -723,12 +806,6 @@ export const ItemForm = ({
       {submissionError && <p role="alert">{submissionError}</p>}
 
       <div className="wardrobe-item-form__actions">
-        <Button
-          disabled={!imageFile || isLoading || isSaving}
-          onClick={handleAutotag}
-        >
-          Autotag with AI
-        </Button>
         <Button disabled={isSaving || isLoading} type="submit">
           {isSaving ? <Spinner label="Saving item" /> : 'Save item'}
         </Button>

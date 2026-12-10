@@ -35,7 +35,7 @@
   border-radius: 8px;
   background: transparent;
   border: 0;
-  min-height: 44px;
+  min-height: 58px;
   overflow: hidden;
 }
 
@@ -53,6 +53,11 @@
   max-height: 44px;
   max-width: 44px;
   padding: 0;
+}
+
+.calendar-cell--today .calendar-cell__select .board-thumbnail,
+.calendar-cell--today .calendar-cell__select canvas {
+  display: none;
 }
 
 .calendar-cell--today .calendar-cell__date {
@@ -93,6 +98,28 @@
   height: auto;
   max-width: 100%;
   width: 100%;
+}
+
+.calendar-cell--assigned .calendar-cell__select {
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  text-align: center;
+}
+
+.calendar-cell--assigned .calendar-cell__date {
+  align-self: center;
+  font-size: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.calendar-cell--assigned canvas,
+.calendar-cell--assigned .board-thumbnail {
+  height: 26px !important;
+  margin: 0 auto;
+  max-width: 34px;
+  object-fit: contain;
 }
 
 @media (max-width: 36rem) {

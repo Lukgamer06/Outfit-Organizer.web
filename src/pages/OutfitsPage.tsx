@@ -132,6 +132,13 @@ export const OutfitsPage = () => {
       <header className="outfits-page__header">
         <h1>Outfits</h1>
         <p>{outfits.length} outfits</p>
+        <Button
+          aria-label="Crear outfit"
+          className="outfits-page__add-button"
+          onClick={openForm}
+        >
+          +
+        </Button>
       </header>
       <nav aria-label="Outfit filters" className="outfits-page__tabs">
         <button
@@ -179,13 +186,6 @@ export const OutfitsPage = () => {
         />
       )}
 
-      <Button
-        aria-label="Crear outfit"
-        className="outfits-page__add-button"
-        onClick={openForm}
-      >
-        +
-      </Button>
 
       <Modal isOpen={isFormOpen} onClose={closeForm} title="Create outfit">
         <OutfitForm

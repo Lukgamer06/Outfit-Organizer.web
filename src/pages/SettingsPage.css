@@ -30,13 +30,15 @@
 }
 
 .settings-page__sign-out {
-  background: transparent;
-  border-color: var(--border);
-  color: var(--text-h);
+  background: #ef4444;
+  border: 0;
+  color: #fff;
+  min-height: 54px;
+  width: 100%;
 }
 
 .settings-page__sign-out:hover:not(:disabled) {
-  background: var(--code-bg);
+  background: #dc3b3b;
   filter: none;
 }
 
@@ -210,6 +212,31 @@
 .preferences-form__option:has(input:checked) {
   background: var(--brand);
   color: #fff;
+}
+
+.preferences-form__group:has(.preferences-form__color) .preferences-form__options {
+  display: grid;
+  grid-template-columns: repeat(6, 44px);
+  justify-content: space-between;
+}
+
+.preferences-form__group:has(.preferences-form__color) .preferences-form__option {
+  background: transparent;
+  min-height: 44px;
+  width: 44px;
+}
+
+.preferences-form__color {
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #dfe1e8;
+  display: block;
+  height: 44px;
+  width: 44px;
+}
+
+.preferences-form__option:has(input:checked) .preferences-form__color {
+  box-shadow: 0 0 0 3px var(--brand);
 }
 
 .preferences-form .ui-button {

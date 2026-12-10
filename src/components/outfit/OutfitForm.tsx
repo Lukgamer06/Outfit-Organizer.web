@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import { OutfitBoard } from '@/components/board/OutfitBoard'
-import { Button, Input } from '@/components/common'
+import { Button, Input, ItemImage } from '@/components/common'
 import { useOutfitStore } from '@/stores/outfitStore'
 import { useWardrobeStore } from '@/stores/wardrobeStore'
 import type { Item, Outfit } from '@/types'
@@ -118,10 +118,10 @@ export const OutfitForm = ({
                 onChange={() => toggleItem(item.id)}
                 type="checkbox"
               />
-              <img
+              <ItemImage
                 alt={label}
                 className="outfit-form__item-thumb"
-                src={item.imageUrl}
+                item={item}
               />
               <span className="outfit-form__item-label">{label}</span>
             </label>

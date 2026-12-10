@@ -35,6 +35,31 @@
   width: 64px;
 }
 
+.auth-page__brand svg {
+  fill: none;
+  height: 38px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.8;
+  width: 38px;
+}
+
+.auth-page__reset-icon {
+  color: var(--brand);
+  margin: 18px 0 4px;
+}
+
+.auth-page__reset-icon svg {
+  fill: none;
+  height: 48px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  width: 48px;
+}
+
 .auth-page__intro {
   color: #636366;
   font-size: 17px;

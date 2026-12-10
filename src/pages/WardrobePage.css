@@ -72,6 +72,15 @@
   display: none;
 }
 
+.wardrobe-page__filter-panel--open {
+  background: #fff;
+  border-radius: 16px;
+  display: block;
+  margin: -6px 0 16px;
+  padding: 12px;
+  width: 100%;
+}
+
 .wardrobe-page__filter-button {
   align-items: center;
   appearance: none;
