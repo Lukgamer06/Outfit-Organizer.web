@@ -4,6 +4,7 @@ import { OutfitBoard } from '@/components/board/OutfitBoard'
 import { Button, Modal, Spinner } from '@/components/common'
 import { OutfitForm } from '@/components/outfit'
 import { db } from '@/db/dexie'
+import { useAuthStore } from '@/stores/authStore'
 import { useOutfitStore } from '@/stores/outfitStore'
 import { useWardrobeStore } from '@/stores/wardrobeStore'
 import type { Item, Outfit } from '@/types'
@@ -36,9 +37,19 @@ export const OutfitDetailPage = () => {
   const loadPageData = useCallback(async () => {
     if (!id) return
 
+    const userId = useAuthStore.getState().session?.user.id
+    if (!userId) {
+      setOutfit(null)
+      setItems([])
+      setLoading(false)
+      return
+    }
+
     const requestId = ++loadRequestId.current
     const isCurrentRequest = (): boolean =>
-      isMounted.current && loadRequestId.current === requestId
+      isMounted.current &&
+      loadRequestId.current === requestId &&
+      useAuthStore.getState().session?.user.id === userId
 
     setLoading(true)
     setPageError(null)
@@ -58,8 +69,15 @@ export const OutfitDetailPage = () => {
       // Load the outfit: prefer the store, fall back to Dexie
       const foundInStore = useOutfitStore
         .getState()
-        .outfits.find((o) => o.id === id)
-      const resolvedOutfit = foundInStore ?? (await db.outfits.get(id)) ?? null
+        .outfits.find((o) => o.id === id && o.userId === userId)
+      const fromDb = await db.outfits
+        .where('id')
+        .equals(id)
+        .filter((outfit) => outfit.userId === userId)
+        .first()
+      const resolvedOutfit =
+        foundInStore ??
+        (fromDb && fromDb.userId === userId ? fromDb : null)
       if (!isCurrentRequest()) return
       setOutfit(resolvedOutfit)
 
@@ -77,14 +95,22 @@ export const OutfitDetailPage = () => {
       // Resolve items: prefer store, fall back to Dexie
       const currentStoreItems = useWardrobeStore.getState().items
       const fromStore = currentStoreItems.filter((item) =>
-        ids.includes(item.id),
+        item.userId === userId && ids.includes(item.id),
       )
       if (fromStore.length === ids.length) {
         setItems(fromStore)
       } else {
-        const fromDb = await db.items.where('id').anyOf(ids).toArray()
+        const fromDbItems = await db.items
+          .where('id')
+          .anyOf(ids)
+          .filter((item) => item.userId === userId)
+          .toArray()
         if (!isCurrentRequest()) return
-        setItems(fromDb)
+        setItems(
+          fromDbItems.filter(
+            (item) => item.userId === userId && ids.includes(item.id),
+          ),
+        )
       }
     } catch (reason: unknown) {
       if (isCurrentRequest()) {
@@ -115,7 +141,10 @@ export const OutfitDetailPage = () => {
   // Keep outfit in sync with store updates (e.g. after toggleFavorite)
   useEffect(() => {
     if (!id || outfit === undefined) return
-    const updated = storeOutfits.find((o) => o.id === id)
+    const userId = useAuthStore.getState().session?.user.id
+    const updated = storeOutfits.find(
+      (o) => o.id === id && o.userId === userId,
+    )
     if (updated) setOutfit(updated)
   }, [storeOutfits, id, outfit])
 

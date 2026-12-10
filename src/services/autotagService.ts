@@ -253,6 +253,7 @@ class GeminiAutotagService implements AutotagService {
             mimeType,
             data: base64,
           },
+          signal: controller.signal,
         })
         if (result.error) {
           throw new AutotagServiceError('api_error')

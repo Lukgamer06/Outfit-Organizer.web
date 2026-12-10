@@ -2,6 +2,11 @@ import { create } from 'zustand'
 import { db } from '@/db/dexie'
 import { syncService } from '@/services/syncService'
 import { useAuthStore } from '@/stores/authStore'
+import {
+  captureAccountScope,
+  isAccountScopeActive,
+  type AccountScope,
+} from '@/stores/accountScope'
 import type { Outfit, OutfitFeedback } from '@/types'
 
 type NewOutfit = Omit<
@@ -58,10 +63,17 @@ const validateItems = async (
   }
 }
 
-const saveOutfit = async (outfit: Outfit): Promise<Outfit> => {
+const saveOutfit = async (
+  outfit: Outfit,
+  scope: AccountScope,
+): Promise<Outfit> => {
+  const userId = scope.userId
   await syncService.writeOutfit(outfit)
+  if (!isAccountScopeActive(scope)) {
+    return outfit
+  }
   const persistedOutfit = await db.outfits.get(outfit.id)
-  if (!persistedOutfit) {
+  if (!persistedOutfit || persistedOutfit.userId !== userId) {
     throw new Error('Outfit was not persisted to the local wardrobe.')
   }
 
@@ -79,16 +91,18 @@ export const useOutfitStore = create<OutfitState>()((set, get) => ({
   rejectedInSession: new Set<string>(),
 
   async loadOutfits() {
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     const outfits = await db.outfits.where('userId').equals(userId).toArray()
-    if (useAuthStore.getState().session?.user.id !== userId) {
+    if (!isAccountScopeActive(scope)) {
       return
     }
     set({ outfits })
   },
 
   async createOutfit(draft, itemIds) {
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     const selectedItemIds = uniqueItemIds(itemIds)
     validateName(draft.name)
     const now = new Date().toISOString()
@@ -119,11 +133,12 @@ export const useOutfitStore = create<OutfitState>()((set, get) => ({
       },
     )
 
-    return saveOutfit(outfit)
+    return saveOutfit(outfit, scope)
   },
 
   async updateOutfit(id, patch, itemIds) {
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     const outfit = await db.transaction(
       'rw',
       db.items,
@@ -166,16 +181,18 @@ export const useOutfitStore = create<OutfitState>()((set, get) => ({
       },
     )
 
-    await saveOutfit(outfit)
+    await saveOutfit(outfit, scope)
   },
 
   async deleteOutfit(id) {
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     await db.transaction(
       'rw',
       db.outfits,
       db.outfitItems,
       db.assignments,
+      db.pendingDeletes,
       async () => {
         const outfit = await db.outfits.get(id)
         if (!outfit || outfit.userId !== userId) {
@@ -185,15 +202,24 @@ export const useOutfitStore = create<OutfitState>()((set, get) => ({
         await db.outfitItems.where('outfitId').equals(id).delete()
         await db.assignments.where('outfitId').equals(id).delete()
         await db.outfits.delete(id)
+        await db.pendingDeletes.put({
+          table: 'outfits',
+          id,
+          deletedAt: new Date().toISOString(),
+        })
       },
     )
 
-    set({
-      outfits: get().outfits.filter((outfit) => outfit.id !== id),
-      rejectedInSession: new Set(
-        [...get().rejectedInSession].filter((rejectedId) => rejectedId !== id),
-      ),
-    })
+    if (isAccountScopeActive(scope)) {
+      set({
+        outfits: get().outfits.filter((outfit) => outfit.id !== id),
+        rejectedInSession: new Set(
+          [...get().rejectedInSession].filter(
+            (rejectedId) => rejectedId !== id,
+          ),
+        ),
+      })
+    }
     await syncService.deleteEntity('outfits', id)
   },
 

@@ -10,6 +10,7 @@ import type {
   OutfitFeedback,
   PreferenceProfile,
 } from '@/types'
+import { useWardrobeStore } from '@/stores/wardrobeStore'
 
 const {
   remoteRows,
@@ -17,14 +18,13 @@ const {
   uploadedImages,
   cachedImageUrls,
   syncEvents,
-} =
-  vi.hoisted(() => ({
-    remoteRows: new Map<string, Record<string, unknown>>(),
-    remoteOutfitItems: new Map<string, Record<string, unknown>[]>(),
-    uploadedImages: new Map<string, Blob>(),
-    cachedImageUrls: new Set<string>(),
-    syncEvents: [] as string[],
-  }))
+} = vi.hoisted(() => ({
+  remoteRows: new Map<string, Record<string, unknown>>(),
+  remoteOutfitItems: new Map<string, Record<string, unknown>[]>(),
+  uploadedImages: new Map<string, Blob>(),
+  cachedImageUrls: new Set<string>(),
+  syncEvents: [] as string[],
+}))
 
 vi.mock('@/stores/authStore', () => ({
   useAuthStore: {
@@ -543,9 +543,9 @@ describe('Feature: digital-wardrobe-pwa', () => {
 
     expect(await db.imageBlobs.get(image.imageLocalKey)).toBeDefined()
     expect((await db.items.get(itemId))?.syncStatus).toBe('pending')
-    expect(uploadedImages.has(`wardrobe-item-images/${image.imageLocalKey}`)).toBe(
-      false,
-    )
+    expect(
+      uploadedImages.has(`wardrobe-item-images/${image.imageLocalKey}`),
+    ).toBe(false)
 
     vi.stubGlobal('navigator', { onLine: true })
     await syncService.flushPending()
@@ -591,6 +591,7 @@ describe('Feature: digital-wardrobe-pwa', () => {
       table: 'items',
       id: itemId,
       imageLocalKey,
+      deletedAt: expect.any(String),
     })
     expect(remoteRows.has(`items:${itemId}`)).toBe(true)
 
@@ -600,6 +601,70 @@ describe('Feature: digital-wardrobe-pwa', () => {
     await reloadedSyncService.flushPending()
 
     expect(remoteRows.has(`items:${itemId}`)).toBe(false)
+    expect(await db.pendingDeletes.get(['items', itemId])).toBeUndefined()
+  })
+
+  it('persists the tombstone atomically before reloading and reconnecting', async () => {
+    vi.stubGlobal('navigator', { onLine: false })
+    const itemId = 'atomic-offline-item-delete'
+    const imageLocalKey = `user-under-test/${itemId}`
+    await db.items.put({
+      ...createItem(300, itemId),
+      imageLocalKey,
+    })
+    remoteRows.set(`items:${itemId}`, { id: itemId })
+
+    await useWardrobeStore.getState().deleteItem(itemId)
+
+    expect(await db.items.get(itemId)).toBeUndefined()
+    expect(await db.pendingDeletes.get(['items', itemId])).toEqual({
+      table: 'items',
+      id: itemId,
+      imageLocalKey,
+      deletedAt: expect.any(String),
+    })
+
+    vi.resetModules()
+    const { syncService: reloadedSyncService } = await import('./syncService')
+    vi.stubGlobal('navigator', { onLine: true })
+    await reloadedSyncService.flushPending()
+
+    expect(remoteRows.has(`items:${itemId}`)).toBe(false)
+    expect(await db.pendingDeletes.get(['items', itemId])).toBeUndefined()
+  })
+
+  it('keeps a newer remote update when an offline delete reconnects', async () => {
+    vi.stubGlobal('navigator', { onLine: false })
+    const itemId = 'lww-offline-delete'
+    await db.items.put(createItem(100, itemId))
+
+    await syncService.deleteEntity('items', itemId)
+    const tombstone = await db.pendingDeletes.get(['items', itemId])
+    expect(tombstone?.deletedAt).toEqual(expect.any(String))
+
+    remoteRows.set(`items:${itemId}`, {
+      id: itemId,
+      user_id: 'user-under-test',
+      image_url: 'https://example.com/newer.png',
+      category: 'Top',
+      primary_color: 'Blue',
+      name: 'Newer remote item',
+      style_tags: ['Casual'],
+      min_temp: 0,
+      max_temp: 20,
+      rain_suitable: true,
+      weather_weight: 'Medium',
+      created_at: '2026-01-01T00:00:00.000Z',
+      updated_at: '2100-01-01T00:00:00.000Z',
+    })
+
+    vi.resetModules()
+    const { syncService: reloadedSyncService } = await import('./syncService')
+    vi.stubGlobal('navigator', { onLine: true })
+    await reloadedSyncService.flushPending()
+
+    expect(remoteRows.has(`items:${itemId}`)).toBe(true)
+    expect((await db.items.get(itemId))?.name).toBe('Newer remote item')
     expect(await db.pendingDeletes.get(['items', itemId])).toBeUndefined()
   })
 
@@ -694,10 +759,11 @@ describe('Feature: digital-wardrobe-pwa', () => {
   it('Property 34: Outfit Feedback Sync Round-Trip — Validates: Requirements 12.1', async () => {
     await fc.assert(
       fc.asyncProperty(
-        fc.uniqueArray(
-          feedbackArbitrary,
-          { minLength: 1, maxLength: 8, selector: (r) => r.id },
-        ),
+        fc.uniqueArray(feedbackArbitrary, {
+          minLength: 1,
+          maxLength: 8,
+          selector: (r) => r.id,
+        }),
         async (feedbackRecords) => {
           await db.outfitFeedback.clear()
           remoteRows.clear()

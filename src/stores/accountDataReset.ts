@@ -4,12 +4,15 @@ import { useGeneratorStore } from '@/stores/generatorStore'
 import { useOutfitStore } from '@/stores/outfitStore'
 import { usePreferencesStore } from '@/stores/preferencesStore'
 import { useWardrobeStore } from '@/stores/wardrobeStore'
+import { recordAccountChange } from '@/stores/accountScope'
 
 export const subscribeToAccountChanges = (): (() => void) =>
   useAuthStore.subscribe((state, previousState) => {
     if (state.session?.user.id === previousState.session?.user.id) {
       return
     }
+
+    recordAccountChange(state.session?.user.id ?? null)
 
     useWardrobeStore.setState({
       items: [],

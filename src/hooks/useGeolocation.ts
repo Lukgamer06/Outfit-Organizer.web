@@ -24,38 +24,36 @@ const getPositionError = (
   }
 }
 
+export const getCurrentPositionWithTimeout = (): Promise<GeolocationResult> =>
+  new Promise((resolve) => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      resolve({ error: 'unavailable' })
+      return
+    }
+
+    let settled = false
+    let timeoutId: ReturnType<typeof setTimeout>
+    const finish = (result: GeolocationResult): void => {
+      if (settled) return
+      settled = true
+      globalThis.clearTimeout(timeoutId)
+      resolve(result)
+    }
+    timeoutId = globalThis.setTimeout(
+      () => finish({ error: 'timeout' }),
+      GEOLOCATION_TIMEOUT_MS,
+    )
+
+    try {
+      navigator.geolocation.getCurrentPosition(
+        ({ coords }) => finish({ lat: coords.latitude, lon: coords.longitude }),
+        (error) => finish({ error: getPositionError(error.code) }),
+        { timeout: GEOLOCATION_TIMEOUT_MS },
+      )
+    } catch {
+      finish({ error: 'unavailable' })
+    }
+  })
+
 export const useGeolocation = (): (() => Promise<GeolocationResult>) =>
-  useCallback(
-    () =>
-      new Promise((resolve) => {
-        if (typeof navigator === 'undefined' || !navigator.geolocation) {
-          resolve({ error: 'unavailable' })
-          return
-        }
-
-        let settled = false
-        let timeoutId: ReturnType<typeof setTimeout>
-        const finish = (result: GeolocationResult): void => {
-          if (settled) return
-          settled = true
-          globalThis.clearTimeout(timeoutId)
-          resolve(result)
-        }
-        timeoutId = globalThis.setTimeout(
-          () => finish({ error: 'timeout' }),
-          GEOLOCATION_TIMEOUT_MS,
-        )
-
-        try {
-          navigator.geolocation.getCurrentPosition(
-            ({ coords }) =>
-              finish({ lat: coords.latitude, lon: coords.longitude }),
-            (error) => finish({ error: getPositionError(error.code) }),
-            { timeout: GEOLOCATION_TIMEOUT_MS },
-          )
-        } catch {
-          finish({ error: 'unavailable' })
-        }
-      }),
-    [],
-  )
+  useCallback(getCurrentPositionWithTimeout, [])

@@ -27,6 +27,16 @@ interface OpenWeatherResponse {
   weather: Array<{ main: string }>
 }
 
+const precipitationConditions = new Set([
+  'rain',
+  'drizzle',
+  'thunderstorm',
+  'snow',
+])
+
+const impliesPrecipitation = (condition: string): boolean =>
+  precipitationConditions.has(condition.toLowerCase())
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null
 
@@ -76,6 +86,7 @@ class OpenWeatherService implements WeatherService {
       try {
         const result = await supabase.functions.invoke('weather', {
           body: { lat, lon },
+          signal: controller.signal,
         })
         if (result.error) {
           throw new WeatherFetchError('api_error')
@@ -94,7 +105,9 @@ class OpenWeatherService implements WeatherService {
         minTemp: parsed.main.temp_min,
         maxTemp: parsed.main.temp_max,
         currentTemp: parsed.main.temp,
-        isRaining: parsed.weather[0].main === 'Rain',
+        isRaining: parsed.weather.some(({ main }) =>
+          impliesPrecipitation(main),
+        ),
         fetchedAt: new Date().toISOString(),
       }
     })()

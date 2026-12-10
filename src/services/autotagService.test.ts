@@ -110,12 +110,16 @@ describe('autotagService', () => {
       weatherWeight: 'Medium',
     })
 
-    expect(invokeMock).toHaveBeenCalledWith('gemini-autotag', {
-      body: {
-        mimeType: 'image/png',
-        data: 'aW1hZ2UgZGF0YQ==',
-      },
-    })
+    expect(invokeMock).toHaveBeenCalledWith(
+      'gemini-autotag',
+      expect.objectContaining({
+        body: {
+          mimeType: 'image/png',
+          data: 'aW1hZ2UgZGF0YQ==',
+        },
+        signal: expect.any(AbortSignal),
+      }),
+    )
   })
 
   it('normalizes documented colors and casing variations', () => {
@@ -274,7 +278,11 @@ describe('autotagService', () => {
 
   it('aborts and rejects after ten seconds', async () => {
     vi.useFakeTimers()
-    invokeMock.mockImplementation(() => new Promise(() => {}))
+    let requestSignal: AbortSignal | undefined
+    invokeMock.mockImplementation((_name, options) => {
+      requestSignal = options.signal
+      return new Promise(() => {})
+    })
 
     const request = autotagService.analyze(createImageFile())
     const rejection =
@@ -283,5 +291,6 @@ describe('autotagService', () => {
 
     await rejection
     expect(invokeMock).toHaveBeenCalledOnce()
+    expect(requestSignal?.aborted).toBe(true)
   })
 })

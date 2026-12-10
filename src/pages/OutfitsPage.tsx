@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { OutfitForm, OutfitGrid } from '@/components/outfit'
 import { Button, Modal, Spinner } from '@/components/common'
 import { db } from '@/db/dexie'
+import { useAuthStore } from '@/stores/authStore'
 import { useOutfitStore } from '@/stores/outfitStore'
 import { useWardrobeStore } from '@/stores/wardrobeStore'
 import type { Outfit } from '@/types'
@@ -32,11 +33,31 @@ export const OutfitsPage = () => {
     const load = async () => {
       try {
         await Promise.all([loadOutfits(), loadItems()])
-        const outfitItemRows = await db.outfitItems.toArray()
+        const userId = useAuthStore.getState().session?.user.id
+        if (!isMounted || !userId) return
+
+        const ownedOutfitIds = useOutfitStore
+          .getState()
+          .outfits.filter((outfit) => outfit.userId === userId)
+          .map((outfit) => outfit.id)
+        const outfitItemRows =
+          ownedOutfitIds.length === 0
+            ? []
+            : await db.outfitItems
+                .where('outfitId')
+                .anyOf(ownedOutfitIds)
+                .toArray()
         if (!isMounted) return
+        const ownedItemIds = new Set(
+          useWardrobeStore
+            .getState()
+            .items.filter((item) => item.userId === userId)
+            .map((item) => item.id),
+        )
 
         const map = new Map<string, string[]>()
         for (const row of outfitItemRows) {
+          if (!ownedItemIds.has(row.itemId)) continue
           const existing = map.get(row.outfitId) ?? []
           existing.push(row.itemId)
           map.set(row.outfitId, existing)
@@ -73,9 +94,28 @@ export const OutfitsPage = () => {
     closeForm()
     try {
       await loadOutfits()
-      const outfitItemRows = await db.outfitItems.toArray()
+      const userId = useAuthStore.getState().session?.user.id
+      if (!userId) return
+      const ownedOutfitIds = useOutfitStore
+        .getState()
+        .outfits.filter((outfit) => outfit.userId === userId)
+        .map((outfit) => outfit.id)
+      const outfitItemRows =
+        ownedOutfitIds.length === 0
+          ? []
+          : await db.outfitItems
+              .where('outfitId')
+              .anyOf(ownedOutfitIds)
+              .toArray()
+      const ownedItemIds = new Set(
+        useWardrobeStore
+          .getState()
+          .items.filter((item) => item.userId === userId)
+          .map((item) => item.id),
+      )
       const map = new Map<string, string[]>()
       for (const row of outfitItemRows) {
+        if (!ownedItemIds.has(row.itemId)) continue
         const existing = map.get(row.outfitId) ?? []
         existing.push(row.itemId)
         map.set(row.outfitId, existing)

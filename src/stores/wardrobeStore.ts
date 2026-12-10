@@ -1,7 +1,10 @@
 import { create } from 'zustand'
 import { db } from '@/db/dexie'
 import { syncService } from '@/services/syncService'
-import { useAuthStore } from '@/stores/authStore'
+import {
+  captureAccountScope,
+  isAccountScopeActive,
+} from '@/stores/accountScope'
 import type {
   ColorTag,
   Item,
@@ -74,14 +77,6 @@ const emptyFilters = (): FilterState => ({
   weatherWeights: [],
 })
 
-const getAuthenticatedUserId = (): string => {
-  const userId = useAuthStore.getState().session?.user.id
-  if (!userId) {
-    throw new Error('An authenticated session is required for wardrobe access.')
-  }
-  return userId
-}
-
 const validateItem = (
   item: Pick<Item, 'category' | 'styleTags' | 'minTemp' | 'maxTemp'>,
 ): void => {
@@ -133,9 +128,10 @@ export const useWardrobeStore = create<WardrobeState>()((set, get) => ({
   filteredSortedItems: [],
 
   async loadItems() {
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     const items = await db.items.where('userId').equals(userId).toArray()
-    if (useAuthStore.getState().session?.user.id !== userId) {
+    if (!isAccountScopeActive(scope)) {
       return
     }
     const { filters, sortKey } = get()
@@ -148,7 +144,8 @@ export const useWardrobeStore = create<WardrobeState>()((set, get) => ({
 
   async addItem(draft) {
     validateItem(draft)
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     const id = crypto.randomUUID()
     const draftWithImage =
       'image' in draft
@@ -176,6 +173,9 @@ export const useWardrobeStore = create<WardrobeState>()((set, get) => ({
       throw new Error('Item was not persisted to the local wardrobe.')
     }
 
+    if (!isAccountScopeActive(scope)) {
+      return persistedItem
+    }
     const items = [...get().items, persistedItem]
     const { filters, sortKey } = get()
     set({
@@ -186,7 +186,8 @@ export const useWardrobeStore = create<WardrobeState>()((set, get) => ({
   },
 
   async updateItem(id, patch, image) {
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     const existingItem = await db.items.get(id)
     if (!existingItem || existingItem.userId !== userId) {
       throw new Error(`Cannot update missing wardrobe item: ${id}`)
@@ -224,6 +225,7 @@ export const useWardrobeStore = create<WardrobeState>()((set, get) => ({
     ) {
       await db.imageBlobs.delete(existingItem.imageLocalKey)
     }
+    if (!isAccountScopeActive(scope)) return
     const { filters, sortKey } = get()
     set({
       items,
@@ -232,28 +234,37 @@ export const useWardrobeStore = create<WardrobeState>()((set, get) => ({
   },
 
   async deleteItem(id) {
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     let imageLocalKey: string | undefined
     await db.transaction(
       'rw',
       db.items,
       db.outfitItems,
       db.imageBlobs,
+      db.pendingDeletes,
       async () => {
-      const existingItem = await db.items.get(id)
-      if (!existingItem || existingItem.userId !== userId) {
-        throw new Error(`Cannot delete missing wardrobe item: ${id}`)
-      }
-      imageLocalKey = existingItem.imageLocalKey
-      await db.outfitItems.where('itemId').equals(id).delete()
-      if (existingItem.imageLocalKey) {
-        await db.imageBlobs.delete(existingItem.imageLocalKey)
-      }
-      await db.items.delete(id)
+        const existingItem = await db.items.get(id)
+        if (!existingItem || existingItem.userId !== userId) {
+          throw new Error(`Cannot delete missing wardrobe item: ${id}`)
+        }
+        imageLocalKey = existingItem.imageLocalKey
+        await db.outfitItems.where('itemId').equals(id).delete()
+        if (existingItem.imageLocalKey) {
+          await db.imageBlobs.delete(existingItem.imageLocalKey)
+        }
+        await db.items.delete(id)
+        await db.pendingDeletes.put({
+          table: 'items',
+          id,
+          imageLocalKey,
+          deletedAt: new Date().toISOString(),
+        })
       },
     )
     await syncService.deleteEntity('items', id, imageLocalKey)
 
+    if (!isAccountScopeActive(scope)) return
     const items = get().items.filter((item) => item.id !== id)
     const { filters, sortKey } = get()
     set({

@@ -38,9 +38,13 @@ describe('weatherService', () => {
 
     const result = await weatherService.fetchWeather(45.5, -73.6)
 
-    expect(invokeMock).toHaveBeenCalledWith('weather', {
-      body: { lat: 45.5, lon: -73.6 },
-    })
+    expect(invokeMock).toHaveBeenCalledWith(
+      'weather',
+      expect.objectContaining({
+        body: { lat: 45.5, lon: -73.6 },
+        signal: expect.any(AbortSignal),
+      }),
+    )
     expect(result).toMatchObject({
       location: 'Montreal',
       minTemp: 8,
@@ -64,6 +68,31 @@ describe('weatherService', () => {
       isRaining: false,
     })
   })
+
+  it.each([
+    ['Rain', true],
+    ['Drizzle', true],
+    ['Thunderstorm', true],
+    ['Snow', true],
+    ['Clear', false],
+  ] as const)(
+    'maps %s weather to isRaining %s',
+    async (condition, expectedIsRaining) => {
+      invokeMock.mockResolvedValue({
+        data: {
+          ...openWeatherResponse,
+          weather: [{ main: condition }],
+        },
+        error: null,
+      })
+
+      await expect(weatherService.fetchWeather(45, -73)).resolves.toMatchObject(
+        {
+          isRaining: expectedIsRaining,
+        },
+      )
+    },
+  )
 
   it('rejects with api_error when the Edge Function returns configuration error', async () => {
     invokeMock.mockResolvedValue({
@@ -115,7 +144,11 @@ describe('weatherService', () => {
 
   it('aborts and rejects after five seconds', async () => {
     vi.useFakeTimers()
-    invokeMock.mockImplementation(() => new Promise(() => {}))
+    let requestSignal: AbortSignal | undefined
+    invokeMock.mockImplementation((_name, options) => {
+      requestSignal = options.signal
+      return new Promise(() => {})
+    })
 
     const request = weatherService.fetchWeather(45, -73)
     const rejection = expect(request).rejects.toMatchObject({
@@ -126,5 +159,28 @@ describe('weatherService', () => {
 
     await rejection
     expect(invokeMock).toHaveBeenCalledOnce()
+    expect(requestSignal?.aborted).toBe(true)
+  })
+
+  it('ignores a late success after the timeout', async () => {
+    vi.useFakeTimers()
+    let resolveRequest!: (value: unknown) => void
+    invokeMock.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveRequest = resolve
+        }),
+    )
+
+    const request = weatherService.fetchWeather(45, -73)
+    const rejection = expect(request).rejects.toMatchObject({
+      reason: 'timeout',
+    })
+    await vi.advanceTimersByTimeAsync(5000)
+    await rejection
+
+    resolveRequest({ data: openWeatherResponse, error: null })
+    await Promise.resolve()
+    await expect(request).rejects.toMatchObject({ reason: 'timeout' })
   })
 })

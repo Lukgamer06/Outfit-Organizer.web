@@ -4,6 +4,7 @@ import { SuggestionCard } from '@/components/generator/SuggestionCard'
 import { WeatherBanner } from '@/components/generator/WeatherBanner'
 import { Button, Spinner } from '@/components/common'
 import { db } from '@/db/dexie'
+import { useAuthStore } from '@/stores/authStore'
 import { useGeneratorStore } from '@/stores/generatorStore'
 import { useWardrobeStore } from '@/stores/wardrobeStore'
 import type { Item } from '@/types'
@@ -37,6 +38,11 @@ export const GeneratorPage = () => {
     let isMounted = true
 
     const loadItems = async () => {
+      const userId = useAuthStore.getState().session?.user.id
+      if (!userId || topSuggestion.userId !== userId) {
+        if (isMounted) setTopSuggestionItems([])
+        return
+      }
       const outfitItemRows = await db.outfitItems
         .where('outfitId')
         .equals(topSuggestion.id)
@@ -44,12 +50,24 @@ export const GeneratorPage = () => {
       const itemIds = outfitItemRows.map((row) => row.itemId)
 
       // Prefer store items, fall back to Dexie
-      const fromStore = allItems.filter((item) => itemIds.includes(item.id))
+      const fromStore = allItems.filter(
+        (item) => item.userId === userId && itemIds.includes(item.id),
+      )
       if (fromStore.length === itemIds.length) {
         if (isMounted) setTopSuggestionItems(fromStore)
       } else {
-        const fromDb = await db.items.where('id').anyOf(itemIds).toArray()
-        if (isMounted) setTopSuggestionItems(fromDb)
+        const fromDb = await db.items
+          .where('id')
+          .anyOf(itemIds)
+          .filter((item) => item.userId === userId)
+          .toArray()
+        if (isMounted) {
+          setTopSuggestionItems(
+            fromDb.filter(
+              (item) => item.userId === userId && itemIds.includes(item.id),
+            ),
+          )
+        }
       }
     }
 

@@ -293,25 +293,38 @@ class SyncServiceImpl implements SyncService {
     id: string,
     imageLocalKey?: string,
   ): Promise<void> {
-    if (table === 'items') {
-      await db.items.delete(id)
-    } else if (table === 'outfits') {
-      await db.outfits.delete(id)
-    } else {
-      await db.assignments.delete(id)
-    }
+    let queuedImageLocalKey: string | undefined
+    let deletedAt = new Date().toISOString()
+    await db.transaction(
+      'rw',
+      db.items,
+      db.outfits,
+      db.assignments,
+      db.pendingDeletes,
+      async () => {
+        if (table === 'items') {
+          await db.items.delete(id)
+        } else if (table === 'outfits') {
+          await db.outfits.delete(id)
+        } else {
+          await db.assignments.delete(id)
+        }
 
-    const existingDelete = await db.pendingDeletes.get([table, id])
-    const queuedImageLocalKey = imageLocalKey ?? existingDelete?.imageLocalKey
-    await db.pendingDeletes.put({
-      table,
-      id,
-      imageLocalKey: queuedImageLocalKey,
-    })
+        const existingDelete = await db.pendingDeletes.get([table, id])
+        queuedImageLocalKey = imageLocalKey ?? existingDelete?.imageLocalKey
+        deletedAt = new Date().toISOString()
+        await db.pendingDeletes.put({
+          table,
+          id,
+          imageLocalKey: queuedImageLocalKey,
+          deletedAt,
+        })
+      },
+    )
 
     if (isOnline()) {
       try {
-        await this.syncDelete(table, id, queuedImageLocalKey)
+        await this.syncDelete(table, id, queuedImageLocalKey, deletedAt)
         await db.pendingDeletes.delete([table, id])
       } catch {
         return
@@ -659,9 +672,58 @@ class SyncServiceImpl implements SyncService {
     table: 'items' | 'outfits' | 'assignments',
     id: string,
     imageLocalKey?: string,
+    deletedAt?: string,
   ): Promise<void> {
     await withRetry(async () => {
       const tableName = table === 'assignments' ? 'outfit_assignments' : table
+      if (deletedAt && (table === 'items' || table === 'outfits')) {
+        const { data, error } = await supabase
+          .from(tableName)
+          .select('*')
+          .eq('id', id)
+          .maybeSingle()
+        if (error) {
+          throw error
+        }
+        if (data) {
+          const remoteUpdatedAt = (data as { updated_at?: string }).updated_at
+          if (
+            remoteUpdatedAt &&
+            new Date(remoteUpdatedAt).getTime() > new Date(deletedAt).getTime()
+          ) {
+            if (table === 'items') {
+              const remoteItem = rowToItem(data as ItemRow)
+              await this.cacheItemImageBestEffort(remoteItem.imageUrl)
+              await db.items.put(remoteItem)
+            } else if (table === 'outfits') {
+              const remoteOutfitItems = await supabase
+                .from('outfit_items')
+                .select('outfit_id, item_id')
+                .eq('outfit_id', id)
+              if (remoteOutfitItems.error) {
+                throw remoteOutfitItems.error
+              }
+              await db.transaction(
+                'rw',
+                db.outfits,
+                db.outfitItems,
+                async () => {
+                  await db.outfits.put(rowToOutfit(data as OutfitRow))
+                  await db.outfitItems.where('outfitId').equals(id).delete()
+                  await db.outfitItems.bulkPut(
+                    (remoteOutfitItems.data as OutfitItemRow[]).map((row) => ({
+                      outfitId: row.outfit_id,
+                      itemId: row.item_id,
+                    })),
+                  )
+                },
+              )
+            }
+            return
+          }
+        }
+      }
+
       const { error } = await supabase.from(tableName).delete().eq('id', id)
 
       if (error) {
@@ -686,6 +748,7 @@ class SyncServiceImpl implements SyncService {
         pendingDelete.table,
         pendingDelete.id,
         pendingDelete.imageLocalKey,
+        pendingDelete.deletedAt,
       )
     }
   }
@@ -701,12 +764,13 @@ class SyncServiceImpl implements SyncService {
     table: 'items' | 'outfits' | 'assignments',
     id: string,
     imageLocalKey?: string,
+    deletedAt?: string,
   ): Promise<void> {
     if (!isOnline()) {
       return
     }
     try {
-      await this.syncDelete(table, id, imageLocalKey)
+      await this.syncDelete(table, id, imageLocalKey, deletedAt)
       await db.pendingDeletes.delete([table, id])
     } catch {
       return

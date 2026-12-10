@@ -12,6 +12,14 @@ import { useAuthStore } from '@/stores/authStore'
 import { useOutfitStore } from '@/stores/outfitStore'
 import { usePreferencesStore } from '@/stores/preferencesStore'
 import { useWardrobeStore } from '@/stores/wardrobeStore'
+import {
+  getCurrentPositionWithTimeout,
+  type GeolocationResult,
+} from '@/hooks/useGeolocation'
+import {
+  captureAccountScope,
+  isAccountScopeActive,
+} from '@/stores/accountScope'
 import type {
   Item,
   Outfit,
@@ -26,10 +34,6 @@ export type WeatherError =
   | 'network'
   | 'denied'
   | 'unavailable'
-
-export type GeolocationResult =
-  | { lat: number; lon: number }
-  | { error: 'denied' | 'timeout' | 'unavailable' }
 
 export interface WeatherService {
   fetchWeather(lat: number, lon: number): Promise<WeatherData>
@@ -263,7 +267,7 @@ export const createGeneratorStore = (dependencies: GeneratorDependencies) =>
     isGenerating: false,
 
     async generateSuggestions() {
-      const userId = useAuthStore.getState().session?.user.id
+      const scope = captureAccountScope()
       set({
         isGenerating: true,
         weatherData: null,
@@ -276,7 +280,7 @@ export const createGeneratorStore = (dependencies: GeneratorDependencies) =>
           resolveWeather(dependencies),
           getScoringInput(),
         ])
-        if (useAuthStore.getState().session?.user.id !== userId) {
+        if (!isAccountScopeActive(scope)) {
           return
         }
         const rejectedInSession = useOutfitStore.getState().rejectedInSession
@@ -290,11 +294,13 @@ export const createGeneratorStore = (dependencies: GeneratorDependencies) =>
           weatherError: weather.error,
         })
       } finally {
-        set({ isGenerating: false })
+        if (isAccountScopeActive(scope)) set({ isGenerating: false })
       }
     },
 
     rejectSuggestion(outfitId) {
+      const scope = captureAccountScope()
+      if (!isAccountScopeActive(scope)) return
       const rejectedInSession = new Set(
         useOutfitStore.getState().rejectedInSession,
       )
@@ -308,6 +314,10 @@ export const createGeneratorStore = (dependencies: GeneratorDependencies) =>
     },
 
     async acceptSuggestion(outfitId, action, payload) {
+      const scope = captureAccountScope()
+      if (!isAccountScopeActive(scope)) {
+        throw new Error('Cannot accept unavailable outfit suggestion.')
+      }
       const suggestion = get().suggestions.find(
         (candidate) => candidate.id === outfitId,
       )
@@ -319,6 +329,10 @@ export const createGeneratorStore = (dependencies: GeneratorDependencies) =>
 
       switch (action) {
         case 'save': {
+          const userId = useAuthStore.getState().session?.user.id
+          if (!userId || suggestion.userId !== userId) {
+            throw new Error('Cannot save an unavailable outfit suggestion.')
+          }
           if (payload.name === undefined) {
             throw new Error('Saving a suggestion requires an outfit name.')
           }
@@ -348,20 +362,7 @@ export const createGeneratorStore = (dependencies: GeneratorDependencies) =>
     },
   }))
 
-const getCurrentPosition = (): Promise<GeolocationResult> =>
-  new Promise((resolve) => {
-    if (typeof navigator === 'undefined' || !navigator.geolocation) {
-      resolve({ error: 'unavailable' as const })
-      return
-    }
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => resolve({ lat: coords.latitude, lon: coords.longitude }),
-      (error) =>
-        resolve({ error: error.code === 1 ? ('denied' as const) : ('unavailable' as const) }),
-    )
-  })
-
 export const useGeneratorStore = createGeneratorStore({
-  getCurrentPosition,
+  getCurrentPosition: getCurrentPositionWithTimeout,
   weatherService,
 })

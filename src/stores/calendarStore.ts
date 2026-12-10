@@ -1,7 +1,10 @@
 import { create } from 'zustand'
 import { db } from '@/db/dexie'
 import { syncService } from '@/services/syncService'
-import { useAuthStore } from '@/stores/authStore'
+import {
+  captureAccountScope,
+  isAccountScopeActive,
+} from '@/stores/accountScope'
 import type { Item, OutfitAssignment } from '@/types'
 
 export type CalendarMode = 'monthly' | 'weekly'
@@ -16,14 +19,6 @@ interface CalendarState {
   removeAssignment(date: string): Promise<void>
   setMode(mode: CalendarMode): void
   setViewDate(date: Date): void
-}
-
-const getAuthenticatedUserId = (): string => {
-  const userId = useAuthStore.getState().session?.user.id
-  if (!userId) {
-    throw new Error('An authenticated session is required for calendar access.')
-  }
-  return userId
 }
 
 const getAssignmentsForUser = (userId: string): Promise<OutfitAssignment[]> =>
@@ -41,14 +36,32 @@ const getCalendarDataForUser = async (
     return { assignments, itemsByOutfit: new Map() }
   }
 
+  const ownedOutfits = await db.outfits.bulkGet(outfitIds)
+  const ownedOutfitIds = new Set(
+    ownedOutfits
+      .filter(
+        (outfit): outfit is NonNullable<typeof outfit> =>
+          outfit !== undefined && outfit.userId === userId,
+      )
+      .map((outfit) => outfit.id),
+  )
+  if (ownedOutfitIds.size === 0) {
+    return { assignments, itemsByOutfit: new Map() }
+  }
+
   const outfitItems = await db.outfitItems
     .where('outfitId')
-    .anyOf(outfitIds)
+    .anyOf([...ownedOutfitIds])
     .toArray()
   const itemIds = [...new Set(outfitItems.map(({ itemId }) => itemId))]
-  const items = (await db.items.bulkGet(itemIds)).filter(
-    (item): item is Item => item !== undefined && item.userId === userId,
-  )
+  const items =
+    itemIds.length === 0
+      ? []
+      : await db.items
+          .where('id')
+          .anyOf(itemIds)
+          .filter((item) => item.userId === userId)
+          .toArray()
   const itemsById = new Map(items.map((item) => [item.id, item]))
   const itemsByOutfit = new Map<string, Item[]>()
 
@@ -70,16 +83,18 @@ export const useCalendarStore = create<CalendarState>()((set) => ({
   viewDate: new Date(),
 
   async loadAssignments() {
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     const calendarData = await getCalendarDataForUser(userId)
-    if (useAuthStore.getState().session?.user.id !== userId) {
+    if (!isAccountScopeActive(scope)) {
       return
     }
     set(calendarData)
   },
 
   async assignOutfit(date, outfitId) {
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     const assignment: OutfitAssignment = {
       id: crypto.randomUUID(),
       userId,
@@ -93,6 +108,7 @@ export const useCalendarStore = create<CalendarState>()((set) => ({
       'rw',
       db.outfits,
       db.assignments,
+      db.pendingDeletes,
       async () => {
         const outfit = await db.outfits.get(outfitId)
         if (!outfit || outfit.userId !== userId) {
@@ -104,45 +120,65 @@ export const useCalendarStore = create<CalendarState>()((set) => ({
         ).filter((existing) => existing.userId === userId)
         for (const existing of existingAssignments) {
           await db.assignments.delete(existing.id)
+          await db.pendingDeletes.put({
+            table: 'assignments',
+            id: existing.id,
+            deletedAt: new Date().toISOString(),
+          })
         }
         await db.assignments.add(assignment)
         return existingAssignments
       },
     )
 
-    set(await getCalendarDataForUser(userId))
+    if (isAccountScopeActive(scope)) {
+      set(await getCalendarDataForUser(userId))
+    }
 
     for (const replacedAssignment of replacedAssignments) {
       await syncService.deleteEntity('assignments', replacedAssignment.id)
     }
     await syncService.writeAssignment(assignment)
 
-    set(await getCalendarDataForUser(userId))
+    if (isAccountScopeActive(scope)) {
+      set(await getCalendarDataForUser(userId))
+    }
   },
 
   async removeAssignment(date) {
-    const userId = getAuthenticatedUserId()
+    const scope = captureAccountScope()
+    const userId = scope.userId
     const removedAssignments = await db.transaction(
       'rw',
       db.assignments,
+      db.pendingDeletes,
       async () => {
         const matchingAssignments = (
           await db.assignments.where('date').equals(date).toArray()
         ).filter((assignment) => assignment.userId === userId)
         for (const assignment of matchingAssignments) {
           await db.assignments.delete(assignment.id)
+          await db.pendingDeletes.put({
+            table: 'assignments',
+            id: assignment.id,
+            deletedAt: new Date().toISOString(),
+          })
         }
         return matchingAssignments
       },
     )
 
-    set(await getCalendarDataForUser(userId))
+    if (isAccountScopeActive(scope)) {
+      set(await getCalendarDataForUser(userId))
+    }
 
     for (const assignment of removedAssignments) {
       await syncService.deleteEntity('assignments', assignment.id)
     }
 
-    set(await getCalendarDataForUser(userId))
+    if (isAccountScopeActive(scope)) {
+      set(await getCalendarDataForUser(userId))
+    }
   },
 
   setMode(mode) {

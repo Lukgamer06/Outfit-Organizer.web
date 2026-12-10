@@ -36,6 +36,7 @@ export interface PendingDelete {
   table: 'items' | 'outfits' | 'assignments'
   id: string
   imageLocalKey?: string
+  deletedAt?: string
 }
 
 export type ItemImageSource =
